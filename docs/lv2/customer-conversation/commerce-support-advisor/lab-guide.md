@@ -3,8 +3,8 @@
 ??? info "Contattaci"
 	Gli agenti proposti sono pensati come **primi use case**, utili a prendere confidenza con gli strumenti **in modo pratico**.  Per avere un confronto approfondito, supporto diretto, o condividere del feedback, **consigliamo il contatto con il team** Computer Gross. Per conttarci fare riferimento alla pagina: [**concierge.computergross.it/contattaci**](https://concierge.computergross.it/contattaci/).
 
-!!! warning "Funzioni in preview"
-	Diverse funzioni usate in questa guida sono in preview (harness Customer Conversation, trigger e workflow come tool): menu e nomi possono cambiare. La guida non è ancora stata eseguita in un tenant: validarla in un ambiente di sviluppo prima di proporla a un cliente.
+!!! warning "Preview"
+	L'harness Customer Conversation è in preview: menu e nomi possono cambiare.
 
 !!! note "Scenario demo Zava"
 	L'azienda Zava, le persone, i prodotti, gli ordini e le fatture usati negli esempi sono **inventati** e servono solo per demo. I documenti e i dati di esempio sono nel kit [Kit-demo-Zava.zip](../../../downloads/harness/zava/Kit-demo-Zava.zip): cartelle `kb-*` (da caricare nelle knowledge base Foundry IQ), `dati` (file Excel da importare in Dataverse), `fatture` (PDF fac-simile) e `test` (casi e risultati attesi).
@@ -183,26 +183,6 @@ Tutti i workflow hanno trigger **When an agent calls the flow** e nodo **Respond
 ## Escalation per sub-agent
 
 Configurare **Escalate** su ciascun sub-agent se i team sono diversi (code distinte), altrimenti lasciare il default sull'agente primario.
-
-## Test
-
-- 10 conversazioni per sub-agent in **Evaluate** (per la demo `test/CS-010-domande.csv`).
-- Test di routing: `Il pacco è arrivato rotto` deve andare a *ResiReclami*; `Quale modello per un ufficio piccolo?` a *ConsulenteProdotti*.
-- Test negativi: prodotto inesistente, richiesta di sconto, ordine di un altro cliente.
-- Pilota interno con il team supporto sul demo website.
-
-## Pubblicazione e miglioramento
-
-Pubblicare la web chat sul sito. Nelle prime 2 settimane rivedere ogni giorno le escalation e aggiornare la knowledge base. Misurare deflection, tempo di risposta e vendite assistite.
-
-!!! warning "Pubblicazione della demo sul sito"
-	Mostrare un avviso di demo con dati inventati, nella pagina e nel saluto dell'agente. Usare solo i dati del kit, un ambiente Power Platform separato dalla produzione e una casella di test per l'escalation. Ogni messaggio dei visitatori consuma Copilot Credits: impostare limiti di consumo e controllarli.
-
-## Limiti
-
-- Preview: verificare la disponibilità nella region del cliente.
-- Le raccomandazioni dipendono dalla qualità delle schede prodotto.
-- I canali social non sono coperti da questa guida: il Deploy di questo harness offre chat web e voce.
 
 ??? info "Documentazione ufficiale"
 	- [Sub-agent](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/sub-agents-overview-customer-conversation)
