@@ -112,7 +112,6 @@ Manuale di smistamento, procedura di sicurezza prodotto, SLA ed escalation, line
 Aprendo la knowledge source si vedono i 4 file caricati con stato `Ready`; la knowledge source risulta `Active`.
 
 ![File caricati](assets/Triage-KS-Files.png)
-![Knowledge source attiva](assets/Triage-KS-Active.png)
 
 !!! note "Tips"
 	Non caricare Excel, fatture e test: sono dati per Dataverse e per le prove. Ricaricare lo stesso file crea un duplicato. Usare Azure Blob (Indexed) al posto di **Upload files** solo con file già in Blob Storage, più di 200 file, aggiornamento pianificato o permessi per documento.

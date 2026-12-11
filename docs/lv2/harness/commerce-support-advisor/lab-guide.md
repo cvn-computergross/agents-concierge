@@ -112,10 +112,9 @@ Schede tecniche dei prodotti Zava: termostati Brezza T1 e T2 Pro, purificatori A
 - **Embedding model**: `text-embedding-3-small`
 
 ![Creazione knowledge source](assets/Commerce-KS-Create.png)
+![File caricati](assets/Commerce-KS-Files.png)
 
 **Knowledge source 2** · **Add sources > Use existing sources**: selezionare `ks-zava-supporto`, già creata per [Customer Care Assistant](../customer-care-assistant/lab-guide.md#knowledge-source). Non ricaricare i file.
-
-![Knowledge source attiva](assets/Commerce-KS-Active.png)
 
 !!! note "Tips"
 	Non caricare Excel, fatture e test: sono dati per Dataverse e per le prove. Ricaricare lo stesso file crea un duplicato. Usare Azure Blob (Indexed) al posto di **Upload files** solo con file già in Blob Storage, più di 200 file, aggiornamento pianificato o permessi per documento.

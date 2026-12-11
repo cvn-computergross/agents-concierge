@@ -109,12 +109,12 @@ Politiche del servizio clienti Zava: spedizioni e consegne, resi e rimborsi, gar
 
 - **Embedding model**: `text-embedding-3-small`
 
-Se `text-embedding-3-small` non è ancora distribuito, selezionarlo nella finestra **Select a model** (filtri *Publisher: OpenAI* e *Inference tasks: Embeddings*) e premere **Deploy**. Dopo **Create** i file vengono caricati; al termine la knowledge source risulta `Active` con 5 file.
+Se `text-embedding-3-small` non è ancora distribuito, selezionarlo nella finestra **Select a model** (filtri *Publisher: OpenAI* e *Inference tasks: Embeddings*) e premere **Deploy**. Dopo **Create** i file vengono caricati; al termine la knowledge source risulta `Active` con 5 file in stato `Ready`.
 
 ![Modello di embedding](assets/CustomerCare-Embedding.png)
 ![Creazione knowledge source](assets/CustomerCare-KS-Create.png)
 ![Caricamento file](assets/CustomerCare-KS-Upload.png)
-![Knowledge source attiva](assets/CustomerCare-KS-Active.png)
+![File caricati](assets/CustomerCare-KS-Files.png)
 
 !!! note "Tips"
 	Non caricare Excel, fatture e test: sono dati per Dataverse e per le prove. Ricaricare lo stesso file crea un duplicato. Usare Azure Blob (Indexed) al posto di **Upload files** solo con file già in Blob Storage, più di 200 file, aggiornamento pianificato o permessi per documento.
