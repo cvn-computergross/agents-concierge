@@ -144,7 +144,7 @@ Navigare all'interno di [Copilot Studio](https://copilotstudio.microsoft.com/) e
 - **Nome**:
 
 ```
-Agente Triage
+Ticket Triage Manager
 ```
 
 ## Istruzioni
@@ -177,7 +177,7 @@ Selezionare `kb-zava-triage`, poi pubblicare l'agente.
 
 1. Andare su **Workflows > New workflow**. Trigger: nuova mail nella mailbox condivisa (connettore Office 365 Outlook) o nuovo ticket dall'helpdesk.
 2. **Condition**: scartare risposte automatiche e mittenti di sistema.
-3. **Agent node**: selezionare `Agente Triage` e passare oggetto e corpo.
+3. **Agent node**: selezionare `Ticket Triage Manager` e passare oggetto e corpo.
 4. Convertire la risposta JSON in campi (data operation). Se non è valida, inviare alla coda manuale.
 5. Dataverse **Add a new row** su `Ticket` con `ScadenzaSLA` calcolata.
 6. **Condition** sulla confidenza: sotto 0.7 assegnare a `Smistamento manuale`.

@@ -12,7 +12,7 @@ L'onboarding di un nuovo cliente o partner passa per molte tappe: documenti, acc
 
 La soluzione è composta da:
 
-- l'agente **Agente Onboarding**, pubblicato in Teams per il team Customer Success;
+- l'agente **Client Onboarding Coordinator**, pubblicato in Teams per il team Customer Success;
 - una knowledge base **Foundry IQ** (`kb-zava-onboarding`) con manuale, requisiti documentali, piani e modelli di comunicazione;
 - le tabelle Dataverse **PraticaOnboarding** e **TaskOnboarding**;
 - un workflow di **avvio** e un workflow **giornaliero**, con *Human review* per le azioni sensibili.

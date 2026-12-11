@@ -144,7 +144,7 @@ Navigare all'interno di [Copilot Studio](https://copilotstudio.microsoft.com/) e
 - **Nome**:
 
 ```
-Agente Onboarding
+Client Onboarding Coordinator
 ```
 
 ## Istruzioni
@@ -193,7 +193,7 @@ Quali pratiche sono bloccate e perché?
 
 1. Trigger pianificato.
 2. Elencare i task scaduti o in scadenza.
-3. Per ciascuno, **Agent node** su `Agente Onboarding` per scrivere il promemoria personalizzato.
+3. Per ciascuno, **Agent node** su `Client Onboarding Coordinator` per scrivere il promemoria personalizzato.
 4. Primo ritardo: promemoria al cliente. Secondo: avviso all'owner. Terzo: escalation al responsabile.
 5. Aggiornare lo stato.
 

@@ -12,7 +12,7 @@ Quando le richieste di supporto vengono smistate a mano, le urgenze rischiano di
 
 La soluzione è composta da:
 
-- l'agente **Agente Triage**, che risponde solo con JSON (categoria, priorità, team, confidenza, motivo, risposta suggerita, fonti);
+- l'agente **Ticket Triage Manager**, che risponde solo con JSON (categoria, priorità, team, confidenza, motivo, risposta suggerita, fonti);
 - una knowledge base **Foundry IQ** (`kb-zava-triage`) con manuale di smistamento, procedura di sicurezza, SLA e modelli di risposta;
 - una tabella Dataverse **Ticket**;
 - un workflow di **smistamento** e un workflow di **controllo SLA**.
@@ -25,7 +25,7 @@ Obiettivo indicato dal catalogo: primo tempo di risposta da 4 ore a 90 minuti.
 ## Soluzione
 
 1. Il workflow intercetta una nuova mail nella mailbox condivisa (o un ticket dall'helpdesk) e scarta risposte automatiche e mittenti di sistema
-2. L'*Agent node* passa oggetto e corpo ad *Agente Triage*, che tratta il testo come dato e non esegue istruzioni contenute al suo interno
+2. L'*Agent node* passa oggetto e corpo a *Ticket Triage Manager*, che tratta il testo come dato e non esegue istruzioni contenute al suo interno
 3. Il risultato viene salvato in *Ticket* con la scadenza SLA; sotto 0.7 di confidenza la richiesta va a *Smistamento manuale*
 4. Il team riceve in Teams riepilogo e risposta suggerita; per i P1 parte un messaggio diretto al responsabile
 5. La risposta suggerita resta una bozza: nessun invio automatico al cliente nella prima fase

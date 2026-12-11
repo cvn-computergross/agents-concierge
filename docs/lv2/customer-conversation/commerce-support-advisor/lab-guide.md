@@ -138,7 +138,7 @@ Navigare all'interno di [Copilot Studio](https://copilotstudio.microsoft.com/) e
 - **Nome**:
 
 ```
-Assistente Shop
+Commerce Support Advisor
 ```
 
 ## Istruzioni dell'agente primario
