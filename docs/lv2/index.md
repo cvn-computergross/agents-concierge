@@ -98,3 +98,38 @@ Supporta la produttività adattandosi alle abitudini dell’utente e integrandos
 **Descrizione**: Confronta i CV dell'archivio SharePoint con criteri espliciti tramite la skill *CV Screening* e notifica il canale Teams con il workflow *Notify Teams Applicant channel*.
 
 ➡️[Vai alla documentazione](harness/talent-scout/index.md)
+
+### **Customer Care Assistant**
+**Categorie**: Customer Service, Chat web
+
+**Descrizione**: Assistente clienti 24/7 con harness *Customer Conversation*: risponde su FAQ e policy dalla knowledge base *Foundry IQ*, controlla lo stato degli ordini e prenota appuntamenti tramite *Workflow*, ed escala a un operatore con il tool *Escalate*.
+
+➡️[Vai alla documentazione](harness/customer-care-assistant/index.md)
+
+### **Commerce Support Advisor**
+**Categorie**: Customer Service, E-commerce, Multi Agente
+
+**Descrizione**: Estende Customer Care Assistant per l'e-commerce: un agente primario smista tra tre *sub-agent* (consulenza prodotti, ordini e spedizioni, resi e reclami) che usano *Foundry IQ*, workflow e *Escalate*.
+
+➡️[Vai alla documentazione](harness/commerce-support-advisor/index.md)
+
+### **Ticket Triage Manager**
+**Categorie**: Customer Service, Ticketing, Autonomo
+
+**Descrizione**: Un *Workflow* intercetta le richieste di supporto e, tramite *Agent node*, le fa classificare da un agente con *Foundry IQ*: categoria, priorità, team e risposta suggerita, con avvisi in Teams per le urgenze.
+
+➡️[Vai alla documentazione](harness/ticket-triage-manager/index.md)
+
+### **Client Onboarding Coordinator**
+**Categorie**: Customer Success, Onboarding, Autonomo
+
+**Descrizione**: Guida clienti e partner in un percorso a tappe: i *Workflow* creano pratiche e task in Dataverse, inviano promemoria scritti dall'agente ed escalano i ritardi; il team interroga l'agente in Teams.
+
+➡️[Vai alla documentazione](harness/client-onboarding-coordinator/index.md)
+
+### **Document Processing Analyst**
+**Categorie**: Operations, Amministrazione, Document Intelligence
+
+**Descrizione**: Un *Workflow* con nodi *Classify* ed *Extract* legge le fatture fornitori, le valida con controlli deterministici e un agente *Foundry IQ*, e manda le anomalie in revisione umana.
+
+➡️[Vai alla documentazione](harness/document-processing-analyst/index.md)

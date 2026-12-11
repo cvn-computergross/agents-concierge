@@ -1,0 +1,193 @@
+# Lab Guide (Client Onboarding Coordinator · Microsoft Harness)
+
+??? info "Contattaci"
+	Gli agenti proposti sono pensati come **primi use case**, utili a prendere confidenza con gli strumenti **in modo pratico**.  Per avere un confronto approfondito, supporto diretto, o condividere del feedback, **consigliamo il contatto con il team** Computer Gross. Per conttarci fare riferimento alla pagina: [**concierge.computergross.it/contattaci**](https://concierge.computergross.it/contattaci/).
+
+!!! warning "Funzioni in preview"
+	Diverse funzioni usate in questa guida sono in preview (harness Customer Conversation, trigger e workflow come tool): menu e nomi possono cambiare. La guida non è ancora stata eseguita in un tenant: validarla in un ambiente di sviluppo prima di proporla a un cliente.
+
+!!! note "Scenario demo Zava"
+	L'azienda Zava, le persone, i prodotti, gli ordini e le fatture usati negli esempi sono **inventati** e servono solo per demo. I documenti e i dati di esempio sono nel kit [Kit-demo-Zava.zip](../../../downloads/harness/zava/Kit-demo-Zava.zip): cartelle `kb-*` (da caricare nelle knowledge base Foundry IQ), `dati` (file Excel da importare in Dataverse), `fatture` (PDF fac-simile) e `test` (casi e risultati attesi).
+
+## Prerequisiti
+
+### Setup Copilot Studio
+
+Copilot Studio è contenuto all'interno di Microsoft 365, per cui come prima cosa è necessario essere in possesso di un valido account Microsoft 365.
+
+Se non si è già in possesso di un account valido, è possibile attivare una licenza tramite il marketplace Computer Gross.  Eventualmente, solo per tenant di prova è possibile navigare alla pagina [Piani e prezzi di Microsoft 365 per aziende | Microsoft 365](https://www.microsoft.com/it-it/microsoft-365/business/microsoft-365-plans-and-pricing) ed attivare una licenza gratuita tramite l'opzione `Prova gratuitamente`.
+
+Una volta in possesso di un valido account Microsoft 365, occorre fare accesso a Copilot Studio. E' possibile attivare una trial gratuita seguendo i seguenti passaggi:
+
+1. Navigare su [aka.ms/TryCopilotStudio](https://aka.ms/TryCopilotStudio)
+2. Inserire l'indirizzo mail dell'account Microsoft 365.
+3. Seguire il wizard fino a raggiungere `Start free trial`.
+
+??? info "Copilot Studio Trail"
+	Per maggiori informazioni sulla versione di prova ed ulteriori approfondimenti sull'attivazione di Copilot Studio, consultare la documentazione ufficiale [Get access to Copilot Studio - Microsoft Copilot Studio | Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing-subscriptions)
+
+### Setup nuovo ambiente developer
+
+Usando lo stesso account usato nel punto precedente, è possibile attivare un piano gratuito per sviluppatori in modo da avere un ambiente sicuro e slegato dai dati aziendali, utile a fare i propri test.
+
+1. Fare login all'interno del portale https://aka.ms/PowerAppsDevPlan
+2. Inserire l'indirizzo mail utilizzato nei precedenti punti ed attivare la prova
+3. Questo genererà un ambiente con il vostro nome, che sarà possibile visualizzare in alto a destra rispetto all'interfaccia di Power Apps o Copilot Studio. Ad esempio `Mario Rossi's environment`
+
+??? note "Power Platform Environments"
+	Gli ambienti della Power Platform sono un concetto fondamentale per gestire la segmentazione dei dati ed il rilascio delle nuove applicazioni (come gli *agenti*). Il loro approfondimento è fuori dagli scopi di questa guida ma è consigliabile un approfondimento presso la documentazione ufficiale [Power Platform environments overview - Power Platform | Microsoft Learn](https://learn.microsoft.com/en-us/power-platform/admin/environments-overview).
+
+### Requisiti per harness e Foundry IQ
+
+- Ambiente Power Platform con Dataverse (Dataverse for Teams non supporta il Microsoft Copilot harness).
+- Copilot Credits disponibili o pay-as-you-go. Le esecuzioni autonome possono bloccarsi senza crediti.
+- Sottoscrizione Azure con: servizio Azure AI Search (Foundry IQ, tier Basic o superiore) e progetto Microsoft Foundry. Per la demo non serve uno Storage Account: i documenti si caricano direttamente nella knowledge base.
+- Un modello di embedding (es. `text-embedding-3-large`) e un modello chat supportato dal portale (es. `gpt-5-mini`) distribuiti nel progetto.
+- Ruolo Owner o User Access Administrator per assegnare i ruoli.
+
+### Ruoli
+
+| Dove | A chi | Ruolo |
+| --- | --- | --- |
+| Servizio Search | Il proprio utente | Search Service Contributor, Search Index Data Contributor, Search Index Data Reader |
+| Risorsa Foundry | Managed identity del servizio Search | Cognitive Services User |
+
+Sul servizio Search abilitare anche l'accesso basato su ruoli e la system-assigned managed identity.
+
+## Knowledge base Foundry IQ
+
+1. Nel portale Foundry aprire il progetto, poi **Build > Knowledge** e collegare il servizio Search.
+2. Creare la knowledge base `kb-zava-onboarding` e aggiungere il modello chat per la pianificazione delle query.
+3. In **Knowledge sources (Foundry IQ)** premere **Upload files** e selezionare i 4 file della cartella `kb-onboarding` del kit. Si crea una knowledge source di tipo File: niente Storage Account, niente indexer.
+4. Provare 10 domande nel playground e controllare che le risposte citino i documenti giusti.
+
+Configurare la knowledge base come segue:
+
+- **Description** (da usare anche come descrizione del tool Foundry IQ in Copilot Studio: l'orchestratore la usa per decidere quando interrogarla):
+
+```
+Programma partner installatori Zava: tappe dal giorno 0 al 30, criteri di rischio, documenti obbligatori, piani Base e Plus, modelli di email e FAQ. Usala per valutare una pratica, indicare la prossima azione e scrivere ai partner.
+```
+
+- **Output mode**: `Extractive data` (unica opzione per le nuove knowledge base), così la risposta finale la compone l'agente.
+- **Chat completions model**: un modello leggero già distribuito nel progetto (es. `gpt-5-mini`).
+- **Retrieval reasoning effort**: `Low`. *Minimal* funziona senza modello ma non riformula le domande colloquiali; *Medium* aggiunge ricerche iterative e costi inutili per pochi documenti.
+- **Retrieval instructions**:
+
+```
+Domande del team Customer Success. Tappe, scadenze e rischio: manuale. Documenti mancanti: requisiti documentali. Sconti e condizioni: piani partner. Testi da inviare: modelli di comunicazione.
+```
+
+!!! note "Tips"
+	Caricare di nuovo lo stesso file crea un duplicato, non lo sostituisce: eliminare prima la versione vecchia. Limiti nella versione GA: 200 file per knowledge source, 50 MiB per file su tier Free e Basic. Con file già in Blob Storage, più di 200 file, aggiornamento pianificato o permessi per documento usare invece una knowledge source Azure Blob (Indexed): serve uno Storage Account e il ruolo Storage Blob Data Contributor alla managed identity del servizio Search.
+
+### Prerequisiti specifici
+
+- CRM con evento di nuovo cliente (Dynamics 365, Salesforce, HubSpot o Dataverse).
+- Processo di onboarding scritto, con tappe e responsabili.
+- Template email approvati.
+
+## Mappa del percorso
+
+Esempio di percorso. Per la demo usare le tappe del manuale del kit.
+
+| Giorno | Tappa | Azione | Responsabile | Blocco se |
+| --- | --- | --- | --- | --- |
+| 0 | Benvenuto | Email e checklist | automatico | email respinta |
+| 1 | Dati e documenti | Richiesta modulo | cliente | mancanti al giorno 3 |
+| 3 | Account | Provisioning | IT | non creato in 24h |
+| 7 | Formazione | Invito sessione | CS | non prenotata |
+| 14 | Primo valore | Verifica utilizzo | CS | nessun accesso |
+| 30 | Chiusura | Survey | automatico | voto basso |
+
+## Tabelle Dataverse
+
+- `PraticaOnboarding`: `Cliente`, `Contatto`, `Piano`, `DataAvvio`, `Fase`, `Stato`, `Owner`.
+- `TaskOnboarding`: `Pratica`, `Tappa`, `Scadenza`, `Esito`.
+
+Per la demo importare `dati/pratiche-onboarding.xlsx` del kit (20 pratiche, 4 aperte).
+
+## Creazione Agente da Copilot Studio
+
+Navigare all'interno di [Copilot Studio](https://copilotstudio.microsoft.com/) e creare un nuovo agente con **Microsoft Copilot harness**.
+
+- **Nome**:
+
+```
+Agente Onboarding
+```
+
+## Istruzioni
+
+```
+Assisti il team Customer Success e prepari le comunicazioni di onboarding.
+Per una pratica: leggi fase e task, indica cosa manca, il rischio (basso, medio, alto) con motivo e la prossima azione.
+Quando scrivi al cliente usa i template e solo informazioni della knowledge base. Non promettere date non presenti nella pratica.
+Non modificare account o dati di fatturazione.
+```
+
+## Tool
+
+### Foundry IQ
+
+In **Build > Tools > Foundry IQ** selezionare **Create new connection**: inserire l'endpoint del servizio Search e l'autenticazione (preferire Entra ID o service principal alla API key), poi selezionare la knowledge base.
+
+!!! note "Tips"
+	Ogni agente può avere una sola connessione Foundry IQ: raggruppare le fonti nella knowledge base. L'identità dell'utente finale viene passata a Foundry IQ: per visitatori anonimi usare solo contenuti pubblicabili (file caricati), non fonti con permessi utente.
+
+Selezionare `kb-zava-onboarding`.
+
+### Dataverse
+
+Aggiungere il connettore Dataverse per la lettura di pratiche e task.
+
+Pubblicare l'agente in Teams per il team Customer Success. Prompt di prova:
+
+```
+Quali pratiche sono bloccate e perché?
+```
+
+## Workflow di avvio
+
+1. Trigger: nuovo cliente nel CRM (o nuova riga Dataverse).
+2. Creare la pratica e i task con le scadenze della tabella del percorso.
+3. Inviare l'email di benvenuto da mailbox condivisa.
+4. Provisioning: chiamare il connettore del servizio. Prima, per le azioni sensibili, inserire **Human review > Request for information** con campo Sì/No assegnato all'IT.
+5. Avvisare l'owner in Teams.
+
+## Workflow giornaliero
+
+1. Trigger pianificato.
+2. Elencare i task scaduti o in scadenza.
+3. Per ciascuno, **Agent node** su `Agente Onboarding` per scrivere il promemoria personalizzato.
+4. Primo ritardo: promemoria al cliente. Secondo: avviso all'owner. Terzo: escalation al responsabile.
+5. Aggiornare lo stato.
+
+## Chat per il cliente (opzionale, fase 2)
+
+Creare un agente Customer Conversation con la stessa knowledge base (solo contenuti pubblicabili) e il tool **Escalate**. Per mostrare al cliente lo stato della sua pratica serve l'autenticazione.
+
+## Test e go-live
+
+- Simulare 5 clienti: percorso regolare, documenti mancanti, provisioning fallito, email respinta, cliente che chiede di annullare.
+- Verificare che nessuna email parta due volte.
+- Pilota con i primi 10 clienti, con approvazione manuale delle email per la prima settimana.
+- Misurare time-to-value, tasso di completamento, follow-up manuali.
+
+Per la demo usare i casi di `test/CS-005-domande.csv` e inviare le email solo a caselle di test.
+
+!!! warning "Demo sul sito"
+	Questo agente lavora su dati interni e approvazioni: non esporlo a visitatori anonimi. Sul sito usare una pagina di esempio con video o screenshot (input, passaggi, risultato).
+
+## Limiti
+
+- *Request for information* usa Outlook e solo utenti del tenant: non è adatto a raccogliere dati dal cliente.
+- Il valore dipende dalla chiarezza del processo: se le tappe non sono definite, partire da quelle.
+
+??? info "Documentazione ufficiale"
+	- [Aggiungere tool a un agente](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-tools-custom-agent)
+	- [Request for information](https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-request-for-information)
+	- [Panoramica workflow](https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview)
+
+??? info "Contattaci"
+	Gli agenti proposti sono pensati come **primi use case**, utili a prendere confidenza con gli strumenti **in modo pratico**.  Per avere un confronto approfondito, supporto diretto, o condividere del feedback, **consigliamo il contatto con il team** Computer Gross. Per conttarci fare riferimento alla pagina: [**concierge.computergross.it/contattaci**](https://concierge.computergross.it/contattaci/).
