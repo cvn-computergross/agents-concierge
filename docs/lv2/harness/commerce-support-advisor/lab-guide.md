@@ -70,8 +70,8 @@ Schede tecniche dei prodotti Zava (termostati, purificatori, sensore, filtro) e 
 ```
 
 - **Output mode**: `Extractive data` (unica opzione per le nuove knowledge base), così la risposta finale la compone l'agente.
-- **Chat completions model**: un modello leggero già distribuito nel progetto (es. `gpt-5-mini`).
-- **Retrieval reasoning effort**: `Low`. *Minimal* funziona senza modello ma non riformula le domande colloquiali; *Medium* aggiunge ricerche iterative e costi inutili per pochi documenti.
+- **Chat completions model** (sezione *Improve retrieval*): `Microsoft Retriever 1`.
+- **Retrieval reasoning effort**: `Minimal`, l'unico supportato da Microsoft Retriever 1. Per usare *Low* o *Medium* selezionare invece un modello Azure OpenAI distribuito nel progetto.
 - **Retrieval instructions**:
 
 ```
