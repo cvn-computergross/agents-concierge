@@ -81,12 +81,6 @@ nav:
     - Talent Scout CH:
       - Panoramica: lv2/harness/talent-scout/index.md
       - Setup Guide: lv2/harness/talent-scout/lab-guide.md
-    - Customer Care Assistant:
-      - Panoramica: lv2/harness/customer-care-assistant/index.md
-      - Setup Guide: lv2/harness/customer-care-assistant/lab-guide.md
-    - Commerce Support Advisor:
-      - Panoramica: lv2/harness/commerce-support-advisor/index.md
-      - Setup Guide: lv2/harness/commerce-support-advisor/lab-guide.md
     - Ticket Triage Manager:
       - Panoramica: lv2/harness/ticket-triage-manager/index.md
       - Setup Guide: lv2/harness/ticket-triage-manager/lab-guide.md
@@ -96,3 +90,10 @@ nav:
     - Document Processing Analyst:
       - Panoramica: lv2/harness/document-processing-analyst/index.md
       - Setup Guide: lv2/harness/document-processing-analyst/lab-guide.md
+  - Customer Conversation Harness:
+    - Customer Care Assistant:
+      - Panoramica: lv2/customer-conversation/customer-care-assistant/index.md
+      - Setup Guide: lv2/customer-conversation/customer-care-assistant/lab-guide.md
+    - Commerce Support Advisor:
+      - Panoramica: lv2/customer-conversation/commerce-support-advisor/index.md
+      - Setup Guide: lv2/customer-conversation/commerce-support-advisor/lab-guide.md

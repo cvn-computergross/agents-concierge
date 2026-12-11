@@ -1,4 +1,4 @@
-# Customer Care Assistant (Microsoft Harness)
+# Customer Care Assistant (Customer Conversation Harness)
 
 ## Get started
 

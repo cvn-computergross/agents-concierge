@@ -1,4 +1,4 @@
-# Lab Guide (Customer Care Assistant · Microsoft Harness)
+# Lab Guide (Customer Care Assistant · Customer Conversation Harness)
 
 ??? info "Contattaci"
 	Gli agenti proposti sono pensati come **primi use case**, utili a prendere confidenza con gli strumenti **in modo pratico**.  Per avere un confronto approfondito, supporto diretto, o condividere del feedback, **consigliamo il contatto con il team** Computer Gross. Per conttarci fare riferimento alla pagina: [**concierge.computergross.it/contattaci**](https://concierge.computergross.it/contattaci/).

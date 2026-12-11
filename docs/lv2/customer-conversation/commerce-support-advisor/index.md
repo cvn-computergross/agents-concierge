@@ -1,4 +1,4 @@
-# Commerce Support Advisor (Microsoft Harness)
+# Commerce Support Advisor (Customer Conversation Harness)
 
 ## Get started
 
