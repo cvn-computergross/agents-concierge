@@ -42,7 +42,7 @@ Usando lo stesso account usato nel punto precedente, è possibile attivare un pi
 - Ambiente Power Platform con Dataverse (Dataverse for Teams non supporta il Microsoft Copilot harness).
 - Copilot Credits disponibili o pay-as-you-go. Le esecuzioni autonome possono bloccarsi senza crediti.
 - Sottoscrizione Azure con: servizio Azure AI Search (Foundry IQ, tier Basic o superiore) e progetto Microsoft Foundry. Per la demo non serve uno Storage Account: i documenti si caricano direttamente nella knowledge base.
-- Un modello di embedding (es. `text-embedding-3-large`) e un modello chat supportato dal portale (es. `gpt-5-mini`) distribuiti nel progetto.
+- Un modello di embedding (es. `text-embedding-3-small`) e un modello chat supportato dal portale (es. `gpt-5-mini`) distribuiti nel progetto.
 - Ruolo Owner o User Access Administrator per assegnare i ruoli.
 
 ### Ruoli
@@ -58,7 +58,23 @@ Sul servizio Search abilitare anche l'accesso basato su ruoli e la system-assign
 
 1. Nel portale Foundry aprire il progetto, poi **Build > Knowledge** e collegare il servizio Search.
 2. Creare la knowledge base `kb-zava-supporto` e aggiungere il modello chat per la pianificazione delle query.
-3. In **Knowledge sources (Foundry IQ)** premere **Upload files** e selezionare i 5 file della cartella `kb-supporto` del kit. Si crea una knowledge source di tipo File: niente Storage Account, niente indexer.
+3. In **Knowledge sources (Foundry IQ)** premere **Upload files** e aggiungere i 5 file della cartella `kb-supporto` del kit. Si crea una knowledge source di tipo File: niente Storage Account, niente indexer. Nella finestra **Create a knowledge source** compilare:
+	- **Name**: `ks-zava-supporto`
+	- **Description**:
+
+	```
+	Politiche del servizio clienti Zava: spedizioni e consegne, resi e rimborsi, garanzia e assistenza, pagamenti e fatturazione, appuntamenti e installazione.
+	```
+
+	- **Embedding model**: `text-embedding-3-small`. Se non è ancora distribuito, selezionarlo nella finestra **Select a model** (filtri *Publisher: OpenAI* e *Inference tasks: Embeddings*) e premere **Deploy**.
+
+	Premere **Create**: i file vengono caricati dopo la creazione della knowledge source. Al termine la knowledge source risulta `Active` con 5 file.
+
+![Modello di embedding](assets/CustomerCare-Embedding.png)
+![Creazione knowledge source](assets/CustomerCare-KS-Create.png)
+![Caricamento file](assets/CustomerCare-KS-Upload.png)
+![Knowledge source attiva](assets/CustomerCare-KS-Active.png)
+
 4. Provare 10 domande nel playground e controllare che le risposte citino i documenti giusti.
 
 Configurare la knowledge base come segue:
@@ -79,8 +95,6 @@ Politiche del servizio clienti Zava: spedizioni, resi e rimborsi, garanzia, paga
 ```
 Domande colloquiali dei clienti: riformulale con i termini delle politiche (spedizione, giacenza, reso, rimborso, garanzia, addebito, installazione). Se ci sono più temi cercali separatamente. Privilegia tabelle con importi, tempi e condizioni.
 ```
-
-![Improve retrieval](assets/CustomerCare-KB-Retrieval.png)
 
 !!! note "Tips"
 	Caricare di nuovo lo stesso file crea un duplicato, non lo sostituisce: eliminare prima la versione vecchia. Limiti nella versione GA: 200 file per knowledge source, 50 MiB per file su tier Free e Basic. Con file già in Blob Storage, più di 200 file, aggiornamento pianificato o permessi per documento usare invece una knowledge source Azure Blob (Indexed): serve uno Storage Account e il ruolo Storage Blob Data Contributor alla managed identity del servizio Search.
