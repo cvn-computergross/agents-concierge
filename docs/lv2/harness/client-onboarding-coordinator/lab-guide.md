@@ -42,7 +42,7 @@ Usando lo stesso account usato nel punto precedente, è possibile attivare un pi
 - Ambiente Power Platform con Dataverse (Dataverse for Teams non supporta il Microsoft Copilot harness).
 - Copilot Credits disponibili o pay-as-you-go. Le esecuzioni autonome possono bloccarsi senza crediti.
 - Sottoscrizione Azure con: servizio Azure AI Search (Foundry IQ, tier Basic o superiore) e progetto Microsoft Foundry. Per la demo non serve uno Storage Account: i documenti si caricano direttamente nella knowledge base.
-- Un modello di embedding (es. `text-embedding-3-small`) e un modello chat supportato dal portale (es. `gpt-5-mini`) distribuiti nel progetto.
+- Un modello di embedding (es. `text-embedding-3-small`) e un modello chat supportato dal portale (es. `gpt-5-nano`) distribuiti nel progetto.
 - Ruolo Owner o User Access Administrator per assegnare i ruoli.
 
 ### Ruoli
@@ -70,8 +70,8 @@ Programma partner installatori Zava: tappe dal giorno 0 al 30, criteri di rischi
 ```
 
 - **Output mode**: `Extractive data` (unica opzione per le nuove knowledge base), così la risposta finale la compone l'agente.
-- **Chat completions model** (sezione *Improve retrieval*): `Microsoft Retriever 1`.
-- **Retrieval reasoning effort**: `Minimal`, l'unico supportato da Microsoft Retriever 1. Per usare *Low* o *Medium* selezionare invece un modello Azure OpenAI distribuito nel progetto.
+- **Chat completions model** (sezione *Improve retrieval*): `gpt-5-nano` (deployment *Global Standard*).
+- **Retrieval reasoning effort**: `Minimal`.
 - **Retrieval instructions**:
 
 ```
