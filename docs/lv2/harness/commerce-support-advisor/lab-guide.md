@@ -58,7 +58,21 @@ Sul servizio Search abilitare anche l'accesso basato su ruoli e la system-assign
 
 1. Nel portale Foundry aprire il progetto, poi **Build > Knowledge** e collegare il servizio Search.
 2. Creare la knowledge base `kb-zava-commerce` e aggiungere il modello chat per la pianificazione delle query.
-3. In **Knowledge sources (Foundry IQ)** premere **Upload files** e selezionare gli 11 file delle cartelle `kb-prodotti` e `kb-supporto` del kit. Si crea una knowledge source di tipo File: niente Storage Account, niente indexer.
+3. In **Knowledge sources (Foundry IQ)** premere **Upload files** e aggiungere i 6 file della cartella `kb-prodotti` del kit. Si crea una knowledge source di tipo File: niente Storage Account, niente indexer. Nella finestra **Create a knowledge source** compilare:
+	- **Name**: `ks-zava-prodotti`
+	- **Description**:
+
+	```
+	Schede tecniche dei prodotti Zava: termostati Brezza T1 e T2 Pro, purificatori Aria P1 e P2, sensore Clima S1, filtro ZV-F2.
+	```
+
+	- **Embedding model**: `text-embedding-3-small`
+
+	Premere **Create**: al termine la knowledge source risulta `Active` con 6 file. Per le politiche di spedizione, resi, garanzia e pagamenti la knowledge base deve contenere anche i file della cartella `kb-supporto`.
+
+![Creazione knowledge source](assets/Commerce-KS-Create.png)
+![Knowledge source attiva](assets/Commerce-KS-Active.png)
+
 4. Provare 10 domande nel playground e controllare che le risposte citino i documenti giusti.
 
 Configurare la knowledge base come segue:
@@ -68,6 +82,8 @@ Configurare la knowledge base come segue:
 ```
 Schede tecniche dei prodotti Zava (termostati, purificatori, sensore, filtro) e politiche di spedizione, resi, garanzia e pagamenti. Usala per consigliare e confrontare prodotti e spiegare acquisto e reso. Prezzi e disponibilità aggiornati non sono qui.
 ```
+
+![Configurazione knowledge base](assets/Commerce-KB-Config.png)
 
 - **Output mode**: `Extractive data` (unica opzione per le nuove knowledge base), così la risposta finale la compone l'agente.
 - **Chat completions model** (sezione *Improve retrieval*): `gpt-5-nano` (deployment *Global Standard*).

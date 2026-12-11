@@ -58,7 +58,21 @@ Sul servizio Search abilitare anche l'accesso basato su ruoli e la system-assign
 
 1. Nel portale Foundry aprire il progetto, poi **Build > Knowledge** e collegare il servizio Search.
 2. Creare la knowledge base `kb-zava-triage` e aggiungere il modello chat per la pianificazione delle query.
-3. In **Knowledge sources (Foundry IQ)** premere **Upload files** e selezionare i 4 file della cartella `kb-triage` del kit. Si crea una knowledge source di tipo File: niente Storage Account, niente indexer.
+3. In **Knowledge sources (Foundry IQ)** premere **Upload files** e aggiungere i 4 file della cartella `kb-triage` del kit. Si crea una knowledge source di tipo File: niente Storage Account, niente indexer. Nella finestra **Create a knowledge source** compilare:
+	- **Name**: `ks-zava-triage`
+	- **Description**:
+
+	```
+	Manuale di smistamento, procedura di sicurezza prodotto, SLA ed escalation, linee guida per le risposte ai clienti.
+	```
+
+	- **Embedding model**: `text-embedding-3-small`
+
+	Premere **Create**. Aprendo la knowledge source si vedono i 4 file caricati con stato `Ready`; la knowledge source risulta `Active`.
+
+![File caricati](assets/Triage-KS-Files.png)
+![Knowledge source attiva](assets/Triage-KS-Active.png)
+
 4. Provare 10 domande nel playground e controllare che le risposte citino i documenti giusti.
 
 Configurare la knowledge base come segue:
@@ -68,6 +82,8 @@ Configurare la knowledge base come segue:
 ```
 Manuale di smistamento del supporto Zava: categorie, team, priorità P1-P3, procedura di sicurezza prodotto, SLA ed escalation, modelli di risposta. Usala per classificare una richiesta e preparare una bozza di risposta.
 ```
+
+![Configurazione knowledge base](assets/Triage-KB-Config.png)
 
 - **Output mode**: `Extractive data` (unica opzione per le nuove knowledge base), così la risposta finale la compone l'agente.
 - **Chat completions model** (sezione *Improve retrieval*): `gpt-5-nano` (deployment *Global Standard*).
