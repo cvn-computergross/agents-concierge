@@ -69,6 +69,8 @@ Configurare la knowledge base come segue:
 Politiche del servizio clienti Zava: spedizioni, resi e rimborsi, garanzia, pagamenti e fatture, appuntamenti e installazione. Usala per regole, tempi e costi. Non contiene ordini, prezzi aggiornati o giacenze.
 ```
 
+![Configurazione knowledge base](assets/CustomerCare-KB-Config.png)
+
 - **Output mode**: `Extractive data` (unica opzione per le nuove knowledge base), così la risposta finale la compone l'agente.
 - **Chat completions model**: un modello leggero già distribuito nel progetto (es. `gpt-5-mini`).
 - **Retrieval reasoning effort**: `Low`. *Minimal* funziona senza modello ma non riformula le domande colloquiali; *Medium* aggiunge ricerche iterative e costi inutili per pochi documenti.
@@ -77,6 +79,8 @@ Politiche del servizio clienti Zava: spedizioni, resi e rimborsi, garanzia, paga
 ```
 Domande colloquiali dei clienti: riformulale con i termini delle politiche (spedizione, giacenza, reso, rimborso, garanzia, addebito, installazione). Se ci sono più temi cercali separatamente. Privilegia tabelle con importi, tempi e condizioni.
 ```
+
+![Improve retrieval](assets/CustomerCare-KB-Retrieval.png)
 
 !!! note "Tips"
 	Caricare di nuovo lo stesso file crea un duplicato, non lo sostituisce: eliminare prima la versione vecchia. Limiti nella versione GA: 200 file per knowledge source, 50 MiB per file su tier Free e Basic. Con file già in Blob Storage, più di 200 file, aggiornamento pianificato o permessi per documento usare invece una knowledge source Azure Blob (Indexed): serve uno Storage Account e il ruolo Storage Blob Data Contributor alla managed identity del servizio Search.
