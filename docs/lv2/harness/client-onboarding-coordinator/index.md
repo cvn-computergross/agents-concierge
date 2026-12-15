@@ -18,7 +18,7 @@ La soluzione è composta da:
 - una knowledge base **Foundry IQ** (`kb-zava-onboarding`) con manuale, requisiti documentali, piani e condizioni, modelli di comunicazione e FAQ.
 
 !!! warning "Preview"
-	Alcune funzioni usate (workflow, Agent node, Foundry IQ) sono in preview: menu e nomi possono cambiare.
+	Alcune funzioni usate (Foundry IQ, skill) sono in preview: menu e nomi possono cambiare.
 
 ## Soluzione
 
