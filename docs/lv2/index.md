@@ -132,8 +132,8 @@ Agenti rivolti ai clienti finali, pubblicati come chat sul sito o su un numero d
 ➡️[Vai alla documentazione](customer-conversation/customer-care-assistant/index.md)
 
 ### **Commerce Support Advisor**
-**Categorie**: Customer Service, E-commerce, Multi Agente
+**Categorie**: Customer Service, E-commerce, Vendita
 
-**Descrizione**: Estende Customer Care Assistant per l'e-commerce: un agente primario smista tra tre *sub-agent* (consulenza prodotti, ordini e spedizioni, resi e reclami) che usano *Foundry IQ*, workflow e *Escalate*.
+**Descrizione**: Consulente dello shop online: consiglia e confronta prodotti dalle schede *Foundry IQ*, legge prezzo e disponibilità con un *Workflow* e apre i casi di reso dopo aver verificato l'ordine, guidato da due *Skill*.
 
 ➡️[Vai alla documentazione](customer-conversation/commerce-support-advisor/index.md)
