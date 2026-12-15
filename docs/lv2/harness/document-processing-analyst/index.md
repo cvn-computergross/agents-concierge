@@ -33,7 +33,7 @@ Obiettivo indicato dal catalogo: da 20 a 4 minuti per documento.
 
 ## Esempio di utilizzo
 
-Scenario demo con dati inventati: l'amministrazione riceve fatture dai fornitori; quelle corrette passano, le anomale si fermano. Le 6 fatture fac-simile del kit, caricate in ordine:
+L'amministrazione riceve fatture dai fornitori; quelle corrette passano, le anomale si fermano. Le 6 fatture fac-simile del kit, caricate in ordine:
 
 1. `01-regolare` → registrata
 2. `02-totale-errato` → revisione, totale non coerente

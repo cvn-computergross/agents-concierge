@@ -6,8 +6,8 @@
 !!! warning "Funzioni in preview"
 	Diverse funzioni usate in questa guida sono in preview (harness Customer Conversation, trigger e workflow come tool): menu e nomi possono cambiare. La guida non è ancora stata eseguita in un tenant: validarla in un ambiente di sviluppo prima di proporla a un cliente.
 
-!!! note "Scenario demo Zava"
-	L'azienda Zava, le persone, i prodotti, gli ordini e le fatture usati negli esempi sono **inventati** e servono solo per demo. I documenti e i dati di esempio sono nel kit [Kit-demo-Zava.zip](../../../downloads/harness/zava/Kit-demo-Zava.zip): cartelle `kb-*` (da caricare nelle knowledge base Foundry IQ), `dati` (file Excel da importare in Dataverse), `fatture` (PDF fac-simile) e `test` (casi e risultati attesi).
+!!! note "Kit Zava"
+	I documenti e i dati usati nella guida sono nel kit [Kit-demo-Zava.zip](../../../downloads/harness/zava/Kit-demo-Zava.zip): cartelle `kb-*` (da caricare nelle knowledge base Foundry IQ), `dati` (file Excel da importare in Dataverse), `fatture` (PDF di esempio) e `test` (casi e risultati attesi).
 
 ## Prerequisiti
 
@@ -119,7 +119,7 @@ Manuale di onboarding dei partner, requisiti documentali, piani e condizioni, mo
 
 ## Mappa del percorso
 
-Esempio di percorso. Per la demo usare le tappe del manuale del kit.
+Esempio di percorso. Le tappe di riferimento sono quelle del manuale del kit.
 
 | Giorno | Tappa | Azione | Responsabile | Blocco se |
 | --- | --- | --- | --- | --- |
@@ -135,7 +135,7 @@ Esempio di percorso. Per la demo usare le tappe del manuale del kit.
 - `PraticaOnboarding`: `Cliente`, `Contatto`, `Piano`, `DataAvvio`, `Fase`, `Stato`, `Owner`.
 - `TaskOnboarding`: `Pratica`, `Tappa`, `Scadenza`, `Esito`.
 
-Per la demo importare `dati/pratiche-onboarding.xlsx` del kit (20 pratiche, 4 aperte).
+Importare `dati/pratiche-onboarding.xlsx` del kit (20 pratiche, 4 aperte).
 
 ## Creazione Agente da Copilot Studio
 
@@ -208,10 +208,8 @@ Creare un agente Customer Conversation con la stessa knowledge base (solo conten
 - Pilota con i primi 10 clienti, con approvazione manuale delle email per la prima settimana.
 - Misurare time-to-value, tasso di completamento, follow-up manuali.
 
-Per la demo usare i casi di `test/CS-005-domande.csv` e inviare le email solo a caselle di test.
+Usare i casi di `test/CS-005-domande.csv` e inviare le email solo a caselle di test.
 
-!!! warning "Demo sul sito"
-	Questo agente lavora su dati interni e approvazioni: non esporlo a visitatori anonimi. Sul sito usare una pagina di esempio con video o screenshot (input, passaggi, risultato).
 
 ## Limiti
 

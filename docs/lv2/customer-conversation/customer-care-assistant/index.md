@@ -32,7 +32,7 @@ Obiettivo indicato dal catalogo: automatizzare il 50-80% delle richieste di prim
 
 ## Esempio di utilizzo
 
-Scenario demo con dati inventati: sono le 21, Giulia Ferri vuole sapere dov'è il suo ordine e prenotare l'installazione del termostato.
+Sono le 21, Giulia Ferri vuole sapere dov'è il suo ordine e prenotare l'installazione del termostato.
 
 1. `Quanto costa la spedizione?` → risposta con citazione della policy
 2. `Dov'è il mio ordine ZV-1001?`, poi `giulia.ferri@example.com` → stato *Spedito*, consegna 15/12/2026, tracking TRK0088101

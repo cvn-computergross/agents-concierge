@@ -6,8 +6,8 @@
 !!! warning "Preview"
 	L'harness Customer Conversation è in preview: menu e nomi possono cambiare.
 
-!!! note "Scenario demo Zava"
-	L'azienda Zava, le persone, i prodotti, gli ordini e le fatture usati negli esempi sono **inventati** e servono solo per demo. I documenti e i dati di esempio sono nel kit [Kit-demo-Zava.zip](../../../downloads/harness/zava/Kit-demo-Zava.zip): cartelle `kb-*` (da caricare nelle knowledge base Foundry IQ), `dati` (file Excel da importare in Dataverse), `fatture` (PDF fac-simile) e `test` (casi e risultati attesi).
+!!! note "Kit Zava"
+	I documenti e i dati usati nella guida sono nel kit [Kit-demo-Zava.zip](../../../downloads/harness/zava/Kit-demo-Zava.zip): cartelle `kb-*` (da caricare nelle knowledge base Foundry IQ), `dati` (file Excel da importare in Dataverse), `fatture` (PDF di esempio) e `test` (casi e risultati attesi).
 
 ## Prerequisiti
 
@@ -128,7 +128,7 @@ Se `text-embedding-3-small` non è ancora distribuito, selezionarlo nella finest
 	Con **Importa > Importa dati da Excel** impostare la **Primary key** su `None` (oppure su una chiave alternativa creata sulla colonna `NumeroOrdine`): se resta sull'ID della tabella il pulsante **Import** rimane disattivato. Con `None` ogni import crea righe nuove, quindi non importare due volte lo stesso file. Nel file le date sono numeri seriali Excel: dopo l'import controllare che `ZV-1001` abbia consegna prevista 15/12/2026 e stato *Spedito*.
 
 !!! note "Contenuti della knowledge base"
-	In un progetto reale estrarre dallo storico le 20-30 domande più frequenti e scrivere un file per argomento: spedizioni, resi, garanzia, pagamenti, orari, troubleshooting. Per la demo usare i file di `kb-supporto`.
+	In un progetto reale estrarre dallo storico le 20-30 domande più frequenti e scrivere un file per argomento: spedizioni, resi, garanzia, pagamenti, orari, troubleshooting. Nell'esempio si usano i file di `kb-supporto`.
 
 ## Creazione Agente da Copilot Studio
 

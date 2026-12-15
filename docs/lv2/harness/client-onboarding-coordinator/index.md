@@ -31,7 +31,7 @@ Obiettivi indicati dal catalogo: churn in onboarding -35%, time-to-value -50% (s
 
 ## Esempio di utilizzo
 
-Scenario demo con dati inventati: attivazione degli installatori partner Zava (qui il "cliente" è l'azienda partner).
+Attivazione degli installatori partner Zava (qui il "cliente" è l'azienda partner).
 
 1. `Quali pratiche sono bloccate e perché?` → Impianti Verdi e Idrotek Lario in rischio alto
 2. `Scrivi il promemoria per Impianti Verdi.` → bozza che chiede l'assicurazione RC mancante

@@ -31,8 +31,6 @@ L'agente è composto da:
 
 ## Esempio di utilizzo
 
-Scenario demo con dati inventati.
-
 1. `Che differenza c'è tra Brezza T1 e T2 Pro?` → confronto dalle schede tecniche, con le fonti
 2. `Che purificatore mi consiglia per un ufficio di 40 mq?` → Purificatore Aria P2 (ZV-P2), con prezzo e disponibilità
 3. `Voglio restituire l'ordine ZV-1196`, poi `paolo.greco@example.com` e il motivo → regola di reso, richiesta di conferma, numero del caso `CR-...`

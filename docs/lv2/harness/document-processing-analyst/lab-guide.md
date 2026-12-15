@@ -6,8 +6,8 @@
 !!! warning "Funzioni in preview"
 	Diverse funzioni usate in questa guida sono in preview (harness Customer Conversation, trigger e workflow come tool): menu e nomi possono cambiare. La guida non è ancora stata eseguita in un tenant: validarla in un ambiente di sviluppo prima di proporla a un cliente.
 
-!!! note "Scenario demo Zava"
-	L'azienda Zava, le persone, i prodotti, gli ordini e le fatture usati negli esempi sono **inventati** e servono solo per demo. I documenti e i dati di esempio sono nel kit [Kit-demo-Zava.zip](../../../downloads/harness/zava/Kit-demo-Zava.zip): cartelle `kb-*` (da caricare nelle knowledge base Foundry IQ), `dati` (file Excel da importare in Dataverse), `fatture` (PDF fac-simile) e `test` (casi e risultati attesi).
+!!! note "Kit Zava"
+	I documenti e i dati usati nella guida sono nel kit [Kit-demo-Zava.zip](../../../downloads/harness/zava/Kit-demo-Zava.zip): cartelle `kb-*` (da caricare nelle knowledge base Foundry IQ), `dati` (file Excel da importare in Dataverse), `fatture` (PDF di esempio) e `test` (casi e risultati attesi).
 
 ## Prerequisiti
 
@@ -114,8 +114,8 @@ Regolamento fatture passive, gestione delle eccezioni, verifica IBAN e antifrode
 ## Prerequisiti specifici
 
 - Canale di ingresso (mailbox o libreria SharePoint).
-- Sistema di destinazione con connettore o API (per la demo la tabella Dataverse `Documento`: nessun ERP reale).
-- 20-30 documenti campione per tipo, incluse scansioni scadenti (per la demo i 6 PDF fac-simile della cartella `fatture` del kit).
+- Sistema di destinazione con connettore o API (nell'esempio la tabella Dataverse `Documento`).
+- 20-30 documenti campione per tipo, incluse scansioni scadenti (nel kit i 6 PDF della cartella `fatture`).
 
 ## Schema del documento
 
@@ -132,7 +132,7 @@ Partire da un solo tipo di documento: le fatture passive.
 
 ## Tabella Dataverse Documento
 
-Creare la tabella `Documento` con: file, tipo, JSON estratto, esito, motivo, revisore. L'anagrafica fornitori (per la demo `dati/anagrafica-fornitori.xlsx`) va letta da Dataverse, non dalla knowledge base.
+Creare la tabella `Documento` con: file, tipo, JSON estratto, esito, motivo, revisore. L'anagrafica fornitori (nel kit `dati/anagrafica-fornitori.xlsx`) va letta da Dataverse, non dalla knowledge base.
 
 ## Workflow: ingresso
 
@@ -197,12 +197,10 @@ Vale la prima risposta; possono rispondere solo utenti del tenant.
 
 ## Test e go-live
 
-- Set di 50 documenti con valori attesi: misurare l'accuratezza per campo, non solo per documento (per la demo `test/OPS-004-esiti-attesi.csv`).
+- Set di 50 documenti con valori attesi: misurare l'accuratezza per campo, non solo per documento (nel kit `test/OPS-004-esiti-attesi.csv`).
 - Casi limite: duplicato, pagina ruotata, multi pagina, valuta estera, IBAN diverso dall'anagrafica (sempre in revisione).
 - Prime 2 settimane: tutto in revisione, poi automatico solo per i fornitori stabili.
 
-!!! warning "Demo sul sito"
-	Questo agente lavora su dati interni e approvazioni: non esporlo a visitatori anonimi. Sul sito usare una pagina di esempio con video e PDF scaricabili, con la dicitura fac-simile.
 
 ## Alternativa pro: Azure Content Understanding
 

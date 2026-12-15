@@ -31,7 +31,7 @@ La soluzione è composta da:
 
 ## Esempio di utilizzo
 
-Scenario demo con dati inventati: alla casella di supporto Zava arrivano email di clienti diversi.
+Alla casella di supporto Zava arrivano email di clienti diversi.
 
 ### Email urgente: segnalazione di sicurezza
 
