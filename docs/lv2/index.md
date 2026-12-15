@@ -116,7 +116,7 @@ Supporta la produttività adattandosi alle abitudini dell’utente e integrandos
 ### **Document Processing Analyst**
 **Categorie**: Operations, Amministrazione, Document Intelligence
 
-**Descrizione**: Un *Workflow* con nodi *Classify* ed *Extract* legge le fatture fornitori, le valida con controlli deterministici e un agente *Foundry IQ*, e manda le anomalie in revisione umana.
+**Descrizione**: Un *Workflow* legge le fatture dei fornitori arrivate via email con il nodo *Extract* e le passa all'agente, che le valida con una *Skill* con script Python e la knowledge base *Foundry IQ*: totali, anagrafica, IBAN, duplicati e soglie. L'esito va in Dataverse e le fatture da rivedere arrivano come card in Teams.
 
 ➡️[Vai alla documentazione](harness/document-processing-analyst/index.md)
 
