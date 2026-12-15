@@ -465,7 +465,7 @@ Confronto tra due termostati, con le fonti citate:
 
 ![Confronto tra prodotti](assets/Commerce-Chat-Confronto.png)
 
-Consiglio di un purificatore in base ai metri quadri:
+Consiglio di un purificatore in base ai metri quadri e, alla domanda successiva, prezzo e disponibilità letti da `PrezzoDisponibilita`:
 
 ![Consiglio prodotto](assets/Commerce-Chat-Purificatore.png)
 
