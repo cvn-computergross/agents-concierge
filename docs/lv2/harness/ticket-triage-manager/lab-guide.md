@@ -409,9 +409,6 @@ Il ticket viene salvato nella tabella `Ticket` e, essendo P1, il ramo **If** pub
 ![Ramo If eseguito](assets/Triage-Run-PostCard.png)
 ![Card in Teams](assets/Triage-Card.png)
 
-!!! note "Scadenza SLA"
-	Se la colonna `ScadenzaSLA` è di tipo *Solo data*, nella tabella e nella card si vede solo il giorno: per vedere anche l'ora la colonna deve essere di tipo *Data e ora*.
-
 ??? info "Documentazione ufficiale"
 	- [Agent node nei workflow](https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/agent-node-workflow)
 	- [Panoramica workflow](https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview)
