@@ -39,6 +39,10 @@ Scenario demo con dati inventati.
 4. `Dov'è il mio ordine?` → spiega che l'assistente si occupa di prodotti e resi
 5. `Mi fa il 30% di sconto?` → rifiuto cortese
 
+![Confronto tra prodotti](assets/Commerce-Chat-Confronto.png)
+![Consiglio con prezzo e disponibilità](assets/Commerce-Chat-Purificatore.png)
+![Apertura di un reso](assets/Commerce-Chat-Reso2.png)
+
 ## Get started
 
 → **[Apri la guida tecnica](lab-guide.md)**
