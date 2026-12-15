@@ -107,9 +107,9 @@ Supporta la produttività adattandosi alle abitudini dell’utente e integrandos
 ➡️[Vai alla documentazione](harness/ticket-triage-manager/index.md)
 
 ### **Client Onboarding Coordinator**
-**Categorie**: Customer Success, Onboarding, Autonomo
+**Categorie**: Customer Success, Onboarding, Dataverse
 
-**Descrizione**: Guida clienti e partner in un percorso a tappe: i *Workflow* creano pratiche e task in Dataverse, inviano promemoria scritti dall'agente ed escalano i ritardi; il team interroga l'agente in Teams.
+**Descrizione**: Assistente del team Customer Success per l'onboarding dei partner: legge le pratiche da *Dataverse*, ne calcola ritardo e rischio con una *Skill* con script Python e prepara promemoria ed escalation dai modelli aziendali, con la knowledge base *Foundry IQ*.
 
 ➡️[Vai alla documentazione](harness/client-onboarding-coordinator/index.md)
 

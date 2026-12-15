@@ -3,8 +3,8 @@
 ??? info "Contattaci"
 	Gli agenti proposti sono pensati come **primi use case**, utili a prendere confidenza con gli strumenti **in modo pratico**.  Per avere un confronto approfondito, supporto diretto, o condividere del feedback, **consigliamo il contatto con il team** Computer Gross. Per conttarci fare riferimento alla pagina: [**concierge.computergross.it/contattaci**](https://concierge.computergross.it/contattaci/).
 
-!!! warning "Funzioni in preview"
-	Diverse funzioni usate in questa guida sono in preview (harness Customer Conversation, trigger e workflow come tool): menu e nomi possono cambiare. La guida non è ancora stata eseguita in un tenant: validarla in un ambiente di sviluppo prima di proporla a un cliente.
+!!! warning "Preview"
+	Alcune funzioni usate (workflow, Agent node, Foundry IQ) sono in preview: menu e nomi possono cambiare.
 
 !!! note "Kit Zava"
 	I documenti e i dati usati nella guida sono nel kit [Kit-demo-Zava.zip](../../../downloads/harness/zava/Kit-demo-Zava.zip): cartelle `kb-*` (da caricare nelle knowledge base Foundry IQ), `dati` (file Excel da importare in Dataverse), `fatture` (PDF di esempio) e `test` (casi e risultati attesi).
@@ -92,6 +92,7 @@ Includi nella query la fase o l'elemento richiesto (documenti, account, corso, p
 
 - **Advanced settings**: valori predefiniti.
 
+![Configurazione knowledge base](assets/Onboarding-KB-Config.png)
 
 !!! note "Tips"
 	Se *Microsoft Retriever 1* dà l'errore `Agentic retrieval is not available in this region`, usare `gpt-5-nano`.
@@ -109,38 +110,25 @@ Manuale di onboarding dei partner, requisiti documentali, piani e condizioni, mo
 
 - **Embedding model**: `text-embedding-3-small`
 
+Premere **Create**: i file vengono caricati dopo la creazione; al termine la knowledge source risulta `Active` con 4 file.
+
+![Creazione knowledge source](assets/Onboarding-KS-Create.png)
+
 !!! note "Tips"
 	Non caricare Excel, fatture e test: sono dati per Dataverse e per le prove. Ricaricare lo stesso file crea un duplicato. Usare Azure Blob (Indexed) al posto di **Upload files** solo con file già in Blob Storage, più di 200 file, aggiornamento pianificato o permessi per documento.
 
 ## Prerequisiti specifici
 
-- CRM con evento di nuovo cliente (Dynamics 365, Salesforce, HubSpot o Dataverse).
-- Processo di onboarding scritto, con tappe e responsabili.
-- Template email approvati.
+Client Onboarding Coordinator è un agente **interno**: lo usa il team Customer Success per seguire l'attivazione dei partner installatori. Legge le pratiche da Dataverse, ne calcola il rischio e prepara le comunicazioni dai modelli aziendali.
 
-## Mappa del percorso
+Serve la tabella Dataverse `PraticaOnboarding` (nome visualizzato *Pratiche onboarding*, nome logico `zava_praticaonboarding`) con le colonne `Partner`, `Contatto`, `Email`, `Piano`, `DataAvvio`, `Fase`, `Mancante` e `Referente`, popolata con le 20 pratiche di `dati/pratiche-onboarding.xlsx` del kit.
 
-Esempio di percorso. Le tappe di riferimento sono quelle del manuale del kit.
-
-| Giorno | Tappa | Azione | Responsabile | Blocco se |
-| --- | --- | --- | --- | --- |
-| 0 | Benvenuto | Email e checklist | automatico | email respinta |
-| 1 | Dati e documenti | Richiesta modulo | cliente | mancanti al giorno 3 |
-| 3 | Account | Provisioning | IT | non creato in 24h |
-| 7 | Formazione | Invito sessione | CS | non prenotata |
-| 14 | Primo valore | Verifica utilizzo | CS | nessun accesso |
-| 30 | Chiusura | Survey | automatico | voto basso |
-
-## Tabelle Dataverse
-
-- `PraticaOnboarding`: `Cliente`, `Contatto`, `Piano`, `DataAvvio`, `Fase`, `Stato`, `Owner`.
-- `TaskOnboarding`: `Pratica`, `Tappa`, `Scadenza`, `Esito`.
-
-Importare `dati/pratiche-onboarding.xlsx` del kit (20 pratiche, 4 aperte).
+!!! note "Import da Excel"
+	Con **Importa > Importa dati da Excel** impostare la **Primary key** su `None`: se resta sull'ID della tabella il pulsante **Import** rimane disattivato. Con `None` ogni import crea righe nuove, quindi non importare due volte lo stesso file.
 
 ## Creazione Agente da Copilot Studio
 
-Navigare all'interno di [Copilot Studio](https://copilotstudio.microsoft.com/) e creare un nuovo agente con **Microsoft Copilot harness**.
+Navigare all'interno di [Copilot Studio](https://copilotstudio.microsoft.com/) e creare un nuovo agente con **Microsoft Copilot harness**, all'interno della solution dedicata.
 
 - **Nome**:
 
@@ -148,74 +136,145 @@ Navigare all'interno di [Copilot Studio](https://copilotstudio.microsoft.com/) e
 Client Onboarding Coordinator
 ```
 
+- **Descrizione**:
+
+```
+Assiste il team Customer Success Zava nell'onboarding dei partner installatori: valuta il rischio delle pratiche, indica la prossima azione e prepara le comunicazioni dai modelli aziendali.
+```
+
 ## Istruzioni
 
-```
-Assisti il team Customer Success e prepari le comunicazioni di onboarding.
-Per una pratica: leggi fase e task, indica cosa manca, il rischio (basso, medio, alto) con motivo e la prossima azione.
-Quando scrivi al cliente usa i template e solo informazioni della knowledge base. Non promettere date non presenti nella pratica.
-Non modificare account o dati di fatturazione.
-```
+Inserire nel campo **Instructions** il testo seguente:
 
-## Tool
+```markdown
+# Ruolo
+Sei **Client Onboarding Coordinator**, l'assistente del team Customer Success di **Zava** per l'onboarding dei partner installatori. Parli con i colleghi del team, non con i partner.
 
-### Foundry IQ
+# Fonti e strumenti
+- **Tabella Dataverse PraticaOnboarding**: partner, contatto, email, piano, data di avvio, fase, elemento mancante, referente. Unica fonte sullo stato delle pratiche.
+- **Foundry IQ Knowledge Retrieval MCP** (knowledge base `kb-zava-onboarding`): manuale di onboarding ONB-001, requisiti documentali ONB-002, piani e condizioni ONB-003, modelli di comunicazione e FAQ ONB-004. Unica fonte per regole, sconti, condizioni e testi.
+- **Skill zava-rischio-onboarding**: calcolo di giorno del percorso, ritardo, rischio e prossima azione con script.
+- **Skill zava-comunicazioni-partner**: bozze di email ai partner ed escalation interne dai modelli, con script.
 
-In **Build > Tools > Foundry IQ** selezionare **Create new connection**:
+# Procedura
+1. Per domande sullo stato delle pratiche (bloccate, a rischio, in ritardo, cosa manca) leggi le pratiche da Dataverse e segui la skill zava-rischio-onboarding: usa sempre il suo script, non calcolare giorni e ritardi a mano.
+2. Per ogni pratica indica partner, fase, cosa manca, rischio con motivo e prossima azione. Metti prima le pratiche ad alto rischio.
+3. Per scrivere a un partner o preparare un'escalation segui la skill zava-comunicazioni-partner. Se lo script segnala dati mancanti, dillo e non completarli tu.
+4. Per domande su piani, sconti, documenti, corso o portale rispondi dalla knowledge base e cita il documento (es. ONB-003).
 
-- **Endpoint**: URL del servizio Search (pagina *Panoramica* nel portale Azure).
-- **Autenticazione**: `Microsoft Entra ID Integrated`.
-- Selezionare la knowledge base e, nella descrizione del tool, usare la *Description* della knowledge base.
+# Stile
+- Risposte brevi e operative: elenco per pratica, poi la prossima azione.
+- Nelle bozze per i partner si usa il tu, con tono diretto e collaborativo.
 
-!!! note "Tips"
-	Il proprio account deve avere *Search Index Data Reader* sul servizio Search, altrimenti l'elenco delle knowledge base è vuoto. Ogni agente può avere una sola connessione Foundry IQ: per questo una knowledge base può raggruppare più knowledge source.
-
-Selezionare `kb-zava-onboarding`.
-
-### Dataverse
-
-Aggiungere il connettore Dataverse per la lettura di pratiche e task.
-
-Pubblicare l'agente in Teams per il team Customer Success. Prompt di prova:
-
-```
-Quali pratiche sono bloccate e perché?
+# Limiti
+- Non modificare pratiche, account o dati di fatturazione: leggi e proponi, le azioni le fa il team.
+- Non inviare email: prepari bozze.
+- Non promettere date, sconti o piani che non sono nella pratica o nei documenti.
+- Non chiedere né mostrare documenti dei partner: si caricano solo dal modulo sicuro.
 ```
 
-## Workflow di avvio
+![Istruzioni](assets/Onboarding-Istruzioni.png)
 
-1. Trigger: nuovo cliente nel CRM (o nuova riga Dataverse).
-2. Creare la pratica e i task con le scadenze della tabella del percorso.
-3. Inviare l'email di benvenuto da mailbox condivisa.
-4. Provisioning: chiamare il connettore del servizio. Prima, per le azioni sensibili, inserire **Human review > Request for information** con campo Sì/No assegnato all'IT.
-5. Avvisare l'owner in Teams.
+## Collegamento a Foundry IQ
 
-## Workflow giornaliero
+Nella scheda **Build** premere **Tools > Add tool > Foundry IQ** e usare la connessione con autenticazione `Microsoft Entra ID Integrated` verso il servizio Search già usato da Foundry. Nella finestra **Configure the server** compilare:
 
-1. Trigger pianificato.
-2. Elencare i task scaduti o in scadenza.
-3. Per ciascuno, **Agent node** su `Client Onboarding Coordinator` per scrivere il promemoria personalizzato.
-4. Primo ritardo: promemoria al cliente. Secondo: avviso all'owner. Terzo: escalation al responsabile.
-5. Aggiornare lo stato.
+- **Knowledge Base Name**: `kb-zava-onboarding`
+- **API Version**: il valore proposto (nell'esempio `2026-05-01-Preview`)
 
-## Chat per il cliente (opzionale, fase 2)
+Premere **Add**. Il tool compare come **Foundry IQ Knowledge Retrieval MCP**.
 
-Creare un agente Customer Conversation con la stessa knowledge base (solo contenuti pubblicabili) e il tool **Escalate**. Per mostrare al cliente lo stato della sua pratica serve l'autenticazione.
+![Configurazione del server](assets/Onboarding-FoundryIQ-Inputs.png)
+![Tool Foundry IQ](assets/Onboarding-FoundryIQ-Tool.png)
 
-## Test e go-live
+## Tool LeggiPratiche (Dataverse)
 
-- Simulare 5 clienti: percorso regolare, documenti mancanti, provisioning fallito, email respinta, cliente che chiede di annullare.
-- Verificare che nessuna email parta due volte.
-- Pilota con i primi 10 clienti, con approvazione manuale delle email per la prima settimana.
-- Misurare time-to-value, tasso di completamento, follow-up manuali.
+Nella scheda **Build** premere **Tools > Add tool**, cercare **Microsoft Dataverse** e scegliere l'azione **List rows from selected environment**. Configurare:
 
-Usare i casi di `test/CS-005-domande.csv` e inviare le email solo a caselle di test.
+- **Nome**: `LeggiPratiche`
+- **Description for AI**:
 
+```
+Legge le pratiche di onboarding dei partner Zava dalla tabella Pratiche onboarding: partner, contatto, email, piano, data di avvio, fase, elemento mancante, referente. Da usare per lo stato delle pratiche e per le domande su un partner.
+```
 
-## Limiti
+- **Authentication**: `End user account`. L'agente è interno: ogni collega legge le pratiche con le proprie credenziali.
+- **Environment**: *Custom*, l'ambiente che contiene la tabella
+- **Table name**: *Custom*, `Pratiche onboarding`
+- **Optional parameters**:
+	- **Select columns**: *Custom*
 
-- *Request for information* usa Outlook e solo utenti del tenant: non è adatto a raccogliere dati dal cliente.
-- Il valore dipende dalla chiarezza del processo: se le tappe non sono definite, partire da quelle.
+	```
+	zava_partner,zava_contatto,zava_email,zava_piano,zava_dataavvio,zava_fase,zava_mancante,zava_referente
+	```
+
+	- **Filter rows**: *Fill with AI*, così l'agente può filtrare un singolo partner
+	- **Row count**: *Custom*, `50`
+
+Premere **Done**.
+
+![Tool LeggiPratiche](assets/Onboarding-Tool-Dataverse.png)
+![Row count](assets/Onboarding-Tool-Dataverse-RowCount.png)
+
+## Skill
+
+L'agente usa due skill con script Python, eseguiti nella sandbox dell'agente. È possibile scaricarle premendo i link sottostanti:
+
+-> [Scarica la skill zava-rischio-onboarding (ZIP)](../../../downloads/harness/client-onboarding-coordinator/zava-rischio-onboarding.zip)
+
+-> [Scarica la skill zava-comunicazioni-partner (ZIP)](../../../downloads/harness/client-onboarding-coordinator/zava-comunicazioni-partner.zip)
+
+Per ciascuna premere **Skills +**, scegliere **Upload a skill** e caricare il file `.zip` così com'è.
+
+- **zava-rischio-onboarding** valuta le pratiche lette da Dataverse con `scripts/valuta_pratiche.py`, secondo le regole di ONB-001 in `references/percorso-onboarding.json`: tappe (documenti entro il giorno 3, account entro il giorno 4, corso T2 Pro entro il giorno 7, primo ordine entro il giorno 14, questionario al giorno 30), ritardo, rischio Basso/Medio/Alto con motivo, prossima azione e modello di comunicazione da usare.
+- **zava-comunicazioni-partner** compone le bozze dai modelli ONB-004 in `references/modelli.json` con `scripts/componi_messaggio.py`: benvenuto, promemoria documenti, account pronto, invito al corso, primo ordine, questionario ed escalation interna. Se manca un dato necessario lo script si ferma e lo segnala, invece di inventarlo.
+
+![Skill zava-rischio-onboarding](assets/Onboarding-Skill-Rischio.png)
+![Skill zava-comunicazioni-partner](assets/Onboarding-Skill-Comunicazioni.png)
+
+## Messaggio di benvenuto e suggerimenti
+
+Nelle impostazioni dell'agente aprire **Greeting & prompts**.
+
+- **Greeting message**:
+
+```
+Ciao! Sono il Client Onboarding Coordinator del team Customer Success Zava. Posso dirti quali pratiche dei partner sono in ritardo o a rischio, cosa manca a ciascuna e qual è la prossima azione, e prepararti le bozze delle email da mandare ai partner. Da cosa partiamo?
+```
+
+- **Suggested prompts**, con **Add a suggested prompt** (titolo e messaggio):
+	- `Pratiche a rischio` → `Quali pratiche sono a rischio alto e perché?`
+	- `Promemoria documenti` → `Scrivi il promemoria per Impianti Verdi`
+	- `Escalation` → `Prepara l'escalation per Idrotek Lario`
+	- `Piani partner` → `Che differenza c'è tra il piano Base e il piano Plus?`
+
+Le impostazioni hanno effetto dopo **Save** e **Publish**.
+
+![Greeting & prompts](assets/Onboarding-Greeting.png)
+![Suggested prompts](assets/Onboarding-SuggestedPrompts.png)
+
+## Esempi di utilizzo
+
+All'apertura della chat l'agente presenta il messaggio di benvenuto e i quattro suggerimenti.
+
+![Benvenuto](assets/Onboarding-Chat-Benvenuto.png)
+
+**Pratiche a rischio**: l'agente legge le pratiche con `LeggiPratiche`, le valuta con lo script di `zava-rischio-onboarding` e restituisce, per ogni pratica aperta, fase, giorno del percorso, ritardo, cosa manca, motivo del rischio e prossima azione.
+
+![Pratiche a rischio](assets/Onboarding-Chat-Rischio.png)
+![Pratiche a rischio, seconda parte](assets/Onboarding-Chat-Rischio2.png)
+
+**Promemoria documenti**: la bozza segue il modello ONB-004, con mittente, destinatario e oggetto, e ricorda di non inviare lo stesso messaggio due volte nello stesso giorno.
+
+![Promemoria documenti](assets/Onboarding-Chat-Promemoria.png)
+
+**Escalation**: l'agente calcola il rischio della pratica e prepara l'escalation interna per il referente.
+
+![Escalation](assets/Onboarding-Chat-Escalation.png)
+
+**Piani partner**: la risposta viene da ONB-003, con il confronto tra i piani e i prezzi riservati.
+
+![Piani partner](assets/Onboarding-Chat-Piani.png)
 
 ??? info "Documentazione ufficiale"
 	- [Aggiungere tool a un agente](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-tools-custom-agent)
