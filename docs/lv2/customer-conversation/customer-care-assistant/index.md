@@ -39,6 +39,8 @@ Scenario demo con dati inventati: sono le 21, Giulia Ferri vuole sapere dov'è i
 3. `Il termostato fa odore di bruciato.` → domande di sicurezza e passaggio all'operatore
 4. `Voglio subito un rimborso.` → passaggio a un operatore (casella di test)
 
+![Skill e tool dell'agente](assets/CustomerCare-Card.png)
+
 ## Get started
 
 → **[Apri la guida tecnica](lab-guide.md)**
