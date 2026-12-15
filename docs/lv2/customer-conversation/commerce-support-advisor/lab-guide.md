@@ -346,13 +346,16 @@ Verifica un ordine Zava con numero ed email e apre un caso di reso. Restituisce 
 
 ## Human handoff
 
-Nel pannello dell'agente, sezione **Human handoff**, premere **+** e scegliere **Handoff by email**:
+Nel pannello dell'agente, sezione **Human handoff**, premere **+**. Nella finestra **Handoff method** scegliere **Email** (le altre opzioni sono *Teams Phone*, *Customer engagement* per un operatore dal vivo e *Teams chat*) e compilare:
 
 - **Name**: `Handoff by email`
 - **Scenario description**: lasciare il testo proposto.
 - **Recipients**: una casella di test.
 
 Premere **Add method**: il metodo diventa quello predefinito e mette a disposizione lo strumento `Escalate`.
+
+![Metodo di handoff](assets/Commerce-Handoff-Metodo.png)
+![Handoff by email](assets/Commerce-Handoff.png)
 
 ## Skill
 

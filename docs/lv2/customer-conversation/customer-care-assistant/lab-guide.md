@@ -334,7 +334,7 @@ Il flow legge Dataverse con l'identità dell'autore, ma restituisce solo l'ordin
 
 ## Human handoff
 
-Nel pannello dell'agente, sezione **Human handoff**, premere **+** e scegliere **Handoff by email**:
+Nel pannello dell'agente, sezione **Human handoff**, premere **+**. Nella finestra **Handoff method** scegliere **Email** (le altre opzioni sono *Teams Phone*, *Customer engagement* per un operatore dal vivo e *Teams chat*) e compilare:
 
 - **Name**: `Handoff by email`
 - **Scenario description**: lasciare il testo proposto.
