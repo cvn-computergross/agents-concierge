@@ -102,7 +102,7 @@ Supporta la produttività adattandosi alle abitudini dell’utente e integrandos
 ### **Ticket Triage Manager**
 **Categorie**: Customer Service, Ticketing, Autonomo
 
-**Descrizione**: Un *Workflow* intercetta le richieste di supporto e, tramite *Agent node*, le fa classificare da un agente con *Foundry IQ*: categoria, priorità, team e risposta suggerita, con avvisi in Teams per le urgenze.
+**Descrizione**: Un *Workflow* intercetta le email di supporto e le passa all'agente, che le classifica per categoria, priorità e team con due *Skill* con script Python e la knowledge base *Foundry IQ*, calcola le scadenze SLA e salva il ticket in Dataverse; le urgenze arrivano al team come card in Teams.
 
 ➡️[Vai alla documentazione](harness/ticket-triage-manager/index.md)
 
