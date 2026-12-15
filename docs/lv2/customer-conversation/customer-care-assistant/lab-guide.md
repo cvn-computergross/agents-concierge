@@ -40,6 +40,7 @@ Usando lo stesso account usato nel punto precedente, è possibile attivare un pi
 ### Requisiti per harness e Foundry IQ
 
 - Ambiente Power Platform con Dataverse (Dataverse for Teams non supporta il Microsoft Copilot harness).
+- Una **solution** Power Platform dedicata all'agente: creare agente, workflow e tabelle all'interno della solution, selezionandola nelle impostazioni di creazione (campo **Solution**), così tutti i componenti si possono esportare e spostare insieme tra ambienti.
 - Copilot Credits disponibili o pay-as-you-go. Le esecuzioni autonome possono bloccarsi senza crediti.
 - Servizio Foundry IQ (Azure AI Search), tier Basic o superiore, in una [regione con agentic retrieval](https://learn.microsoft.com/azure/search/search-region-support).
 - Progetto Microsoft Foundry con due modelli distribuiti (*Global Standard*, a consumo): `text-embedding-3-small` per indicizzare i documenti, `gpt-5-nano` per pianificare le query.
