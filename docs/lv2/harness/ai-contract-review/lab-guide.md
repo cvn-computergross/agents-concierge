@@ -410,8 +410,15 @@ Il workflow riceve le bozze di contratto via email (cartella `test` del kit, fil
 
 ## Esempi di utilizzo
 
-!!! note "Sezione in preparazione"
-	Gli screenshot delle conversazioni saranno aggiunti dopo il collegamento dei tool Dataverse e del workflow.
+All'apertura della chat l'agente presenta il messaggio di benvenuto e i cinque suggerimenti.
+
+![Benvenuto](assets/Contratti-Chat-Benvenuto.png)
+
+**Rivedi un contratto**: allegare il contratto alla chat (per esempio `01-fornitura-plastiche-orione.pdf` dalla cartella `contratti` del kit) e usare il suggerimento *Rivedi un contratto*. L'agente identifica il tipo, controlla la controparte, esegue lo script di `zava-rischio-contratti` e restituisce livello, rilievi e approvazione.
+
+![Revisione di un contratto](assets/Contratti-Chat-Rivedi.png)
+
+<!-- TODO: screenshot della risposta completa per Plastiche Orione -->
 
 Le domande della cartella `test` del kit (`LEG-006-domande.csv`) e gli esiti attesi dei cinque contratti (`LEG-006-esiti-attesi.csv`) permettono di verificare il comportamento dell'agente:
 
