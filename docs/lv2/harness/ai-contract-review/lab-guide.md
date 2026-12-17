@@ -422,7 +422,11 @@ Durante la revisione il pannello dell'attività mostra i passi: la skill `zava-r
 
 ![Attività dell'agente](assets/Contratti-Chat-Attivita.png)
 
-<!-- TODO: screenshot della risposta completa per Plastiche Orione -->
+La risposta riporta livello **Basso** (1 punto, nessuna linea rossa), approvazione del Responsabile Ufficio legale entro 2 giorni lavorativi, i termini chiave, un solo rilievo in fallback (pagamento a 30 giorni, LEG-001 §4.4) e le altre clausole standard, con la controparte qualificata e nessuna deroga precedente. Seguono la proposta di modifica dal clausolario e la bozza di email, non inviata.
+
+![Risposta, esito e termini chiave](assets/Contratti-Chat-Risposta1.png)
+![Risposta, rilievi e approvazione](assets/Contratti-Chat-Risposta2.png)
+![Risposta, proposta e bozza di email](assets/Contratti-Chat-Risposta3.png)
 
 Le domande della cartella `test` del kit (`LEG-006-domande.csv`) e gli esiti attesi dei cinque contratti (`LEG-006-esiti-attesi.csv`) permettono di verificare il comportamento dell'agente:
 

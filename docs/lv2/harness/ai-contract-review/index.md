@@ -35,6 +35,23 @@ La soluzione è composta da:
 
 ## Esempi di utilizzo
 
+### Revisione di un contratto di fornitura
+
+**Richiesta** (con il contratto di Plastiche Orione allegato)
+
+```
+Rivedi il contratto allegato e dimmi livello di rischio, rilievi principali e chi deve approvare.
+```
+
+**Comportamento dell'agente**
+
+1. Legge il PDF, riconosce un accordo quadro di fornitura e verifica in Dataverse che la controparte sia qualificata e senza deroghe precedenti
+2. Lo script di *zava-rischio-contratti* trova un solo rilievo in fallback (pagamento a 30 giorni invece di 60) e le altre clausole standard: livello **Basso**, approva il Responsabile Ufficio legale entro 2 giorni lavorativi
+3. Propone il testo standard sul pagamento dal clausolario, con l'argomentazione e la bozza di email alla controparte, che resta da inviare all'Ufficio legale
+
+![Esito e termini chiave](assets/Contratti-Chat-Risposta1.png)
+![Proposta e bozza di email](assets/Contratti-Chat-Risposta3.png)
+
 ### Rischi di un contratto di servizi cloud
 
 **Richiesta**
