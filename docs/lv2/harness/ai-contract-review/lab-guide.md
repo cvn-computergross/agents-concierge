@@ -284,20 +284,98 @@ Entrambi gli script usano solo la libreria standard di Python e hanno un `--self
 
 Al termine il pannello dell'agente mostra le due skill e il tool Foundry IQ.
 
-![Pannello dell'agente](assets/Contratti-Pannello.png)
+![Pannello dell'agente](assets/Contratti-Pannello-Skill.png)
 
 ## Tool Dataverse
 
-!!! note "Sezione in preparazione"
-	Questa parte sarà completata con la build in tenant.
+L'agente legge da Dataverse tre tabelle della solution, con tre tool distinti. Per ognuno, nella scheda **Build** premere **Tools > Add tool**, cercare **Microsoft Dataverse** e scegliere l'azione **List rows from selected environment**. Impostazioni comuni:
 
-L'agente legge da Dataverse, con l'azione **List rows from selected environment** del connettore **Microsoft Dataverse** e autenticazione `End user account`, tre tabelle della solution:
+- **Authentication**: `End user account`. L'agente è interno: ogni collega dell'Ufficio legale legge i dati con le proprie credenziali.
+- **Environment**: *Custom*, l'ambiente che contiene la solution **Zava Legale**
+- **Filter rows**, **Sort By**, **Fetch Xml Query**: *Fill with AI*, così l'agente può filtrare per controparte, stato o livello
+- **Row count**: *Custom*, `200`
 
-- `LeggiContratti`, tabella **Contratti**: contratti registrati con stato, livello di rischio, approvazione e scadenza della revisione;
-- `LeggiControparti`, tabella **Controparti**: controparti e stato di qualifica;
-- `LeggiDeroghe`, tabella **Deroghe**: deroghe al playbook già concesse a una controparte.
+Alla prima chiamata la chat di prova può chiedere di consentire la connessione: accettare.
 
-<!-- TODO: descrizioni per l'AI, Select columns, Filter rows e Row count verificati in tenant; screenshot Contratti-Tool-Dataverse.png -->
+### LeggiContratti
+
+- **Nome**: `LeggiContratti`
+- **Description for AI**:
+
+```
+Legge i contratti registrati: codice, controparte, tipo, stato, livello di rischio, approvazione e scadenza della revisione.
+```
+
+- **Table name**: *Custom*, `Contratti`
+- **Optional parameters > Select columns**: *Custom*
+
+```
+zlg_codice,zlg_name,zlg_nomecontroparte,zlg_tipo,zlg_valoreannuo,zlg_duratamesi,zlg_statorevisione,zlg_livello,zlg_punteggio,zlg_lineerosse,zlg_approvazione,zlg_scadenzarevisione
+```
+
+<!-- TODO: verificare in tenant la parte finale di Select columns (nello screenshot è troncata dopo zlg_ap...) -->
+
+![Tool LeggiContratti](assets/Contratti-Tool-Contratti.png)
+![Select columns di LeggiContratti](assets/Contratti-Tool-Contratti-Colonne.png)
+![Parametri opzionali di LeggiContratti](assets/Contratti-Tool-Contratti-Opzioni.png)
+
+### LeggiControparti
+
+- **Nome**: `LeggiControparti`
+- **Description for AI**:
+
+```
+Legge le controparti e il loro stato di qualifica.
+```
+
+- **Table name**: *Custom*, `Controparti`
+- **Row count**: *Custom*, `200`
+
+<!-- TODO: Select columns di LeggiControparti, se impostato in tenant -->
+
+![Tool LeggiControparti](assets/Contratti-Tool-Controparti.png)
+![Row count di LeggiControparti](assets/Contratti-Tool-Controparti-RowCount.png)
+
+### LeggiDeroghe
+
+- **Nome**: `LeggiDeroghe`
+- **Description for AI**:
+
+```
+Legge le deroghe al playbook già concesse a una controparte.
+```
+
+- **Table name**: *Custom*, `Deroghe`
+- **Optional parameters > Select columns**: *Custom*
+
+```
+zlg_name,zlg_nomecontroparte,zlg_clausola,zlg_descrizione,zlg_approvatada,zlg_datadelibera,zlg_contrattorif
+```
+
+![Tool LeggiDeroghe](assets/Contratti-Tool-Deroghe.png)
+![Select columns di LeggiDeroghe](assets/Contratti-Tool-Deroghe-Colonne.png)
+![Row count di LeggiDeroghe](assets/Contratti-Tool-Deroghe-RowCount.png)
+
+!!! note "Description for AI"
+	Il campo propone il testo predefinito *List rows from a table in a Power Platform environment*: sostituirlo con la descrizione indicata, perché è quella che l'agente usa per scegliere il tool giusto.
+
+Al termine il pannello dell'agente mostra le due skill, i tre tool Dataverse e il tool Foundry IQ.
+
+![Pannello dell'agente](assets/Contratti-Pannello.png)
+
+Per verificare i tool, nella chat di prova:
+
+```
+Con Elettronica Vela abbiamo mai concesso deroghe? Se sì, su quali clausole?
+```
+
+La risposta attesa è la garanzia di 12 mesi concessa nel contratto CTR-2025-031, approvata da Responsabile Ufficio legale e CFO.
+
+```
+Quali contratti sono da revisionare o in revisione e con che scadenza?
+```
+
+La risposta attesa riporta CTR-2026-058, CTR-2026-060 e CTR-2026-061.
 
 ## Messaggio di benvenuto e suggerimenti
 
