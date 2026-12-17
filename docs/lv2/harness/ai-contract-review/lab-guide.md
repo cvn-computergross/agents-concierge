@@ -4,10 +4,10 @@
 	Gli agenti proposti sono pensati come **primi use case**, utili a prendere confidenza con gli strumenti **in modo pratico**.  Per avere un confronto approfondito, supporto diretto, o condividere del feedback, **consigliamo il contatto con il team** Computer Gross. Per conttarci fare riferimento alla pagina: [**concierge.computergross.it/contattaci**](https://concierge.computergross.it/contattaci/).
 
 !!! warning "Preview"
-	Alcune funzioni usate (Foundry IQ, skill, workflow) sono in preview: menu e nomi possono cambiare.
+	Alcune funzioni usate (Foundry IQ, skill) sono in preview: menu e nomi possono cambiare.
 
 !!! note "Kit Zava"
-	I documenti e i dati usati nella guida sono nel kit [Kit-Zava-Legale.zip](../../../downloads/harness/ai-contract-review/Kit-Zava-Legale.zip): cartelle `kb-legale` (da caricare nella knowledge base Foundry IQ), `contratti` (i cinque contratti da rivedere), `dati` (gli Excel delle tabelle, in alternativa al caricamento dall'app), `agente` (istruzioni, schema dell'output e campi del nodo Extract) e `test` (email in arrivo, domande e risultati attesi).
+	I documenti e i dati usati nella guida sono nel kit [Kit-Zava-Legale.zip](../../../downloads/harness/ai-contract-review/Kit-Zava-Legale.zip): cartelle `kb-legale` (da caricare nella knowledge base Foundry IQ), `contratti` (i cinque contratti da rivedere), `dati` (gli Excel delle tabelle, in alternativa al caricamento dall'app), `agente` (istruzioni dell'agente) e `test` (domande e risultati attesi).
 
 ## Prerequisiti
 
@@ -40,7 +40,7 @@ Usando lo stesso account usato nel punto precedente, è possibile attivare un pi
 ### Requisiti per harness e Foundry IQ
 
 - Ambiente Power Platform con Dataverse (Dataverse for Teams non supporta il Microsoft Copilot harness).
-- Una **solution** Power Platform dedicata all'agente: agente, workflow e tabelle stanno tutti nella solution **Zava Legale**, così si possono esportare e spostare insieme tra ambienti.
+- Una **solution** Power Platform dedicata all'agente: agente, tabelle e app stanno tutti nella solution **Zava Legale**, così si possono esportare e spostare insieme tra ambienti.
 - Copilot Credits disponibili o pay-as-you-go. Le esecuzioni autonome possono bloccarsi senza crediti.
 - Servizio Foundry IQ (Azure AI Search), tier Basic o superiore, in una [regione con agentic retrieval](https://learn.microsoft.com/azure/search/search-region-support).
 - Progetto Microsoft Foundry con due modelli distribuiti (*Global Standard*, a consumo): `text-embedding-3-small` per indicizzare i documenti, `gpt-5-nano` per pianificare le query.
@@ -74,7 +74,7 @@ La solution contiene le quattro tabelle Dataverse dell'Ufficio legale e l'app mo
 
 ![Cruscotto Ufficio legale](assets/Contratti-Cruscotto.png)
 
-Il cruscotto mostra i contratti da lavorare con livello, approvazione e scadenza, i contratti in corso per livello di rischio, lo stato di tutti i contratti e le ultime deroghe concesse. Il pulsante **Aggiorna** rilegge i dati dopo ogni nuova revisione.
+Il cruscotto mostra i contratti da lavorare con livello, approvazione e scadenza, i contratti in corso per livello di rischio, lo stato di tutti i contratti e le ultime deroghe concesse. Il pulsante **Aggiorna** rilegge i dati dalle tabelle.
 
 !!! note "Import da Excel"
 	In alternativa al pulsante, gli Excel della cartella `dati` del kit si caricano da **Solutions > Zava Legale > Tables**, aprendo la tabella e scegliendo **Import > Import data from Excel** (non l'import dall'app). Impostare la **Primary key** su `None` e non importare due volte lo stesso file. Ordine: Controparti, Contratti, Rilievi, Deroghe.
@@ -399,15 +399,6 @@ Le impostazioni hanno effetto dopo **Save** e **Publish**.
 ![Greeting](assets/Contratti-Greeting.png)
 ![Suggested prompts](assets/Contratti-SuggestedPrompts.png)
 
-## Workflow di revisione dei contratti
-
-!!! note "Sezione in preparazione"
-	Questa parte sarà completata con la build in tenant.
-
-Il workflow riceve le bozze di contratto via email (cartella `test` del kit, file `LEG-006-email-in-arrivo.csv`), estrae le clausole dall'allegato con il nodo **Extract** (campi in `agente/campi-extract.md`), passa i dati all'agente con un **Agent node** e output strutturato (schema in `agente/schema-output-agente.json`) e registra l'esito nella tabella **Contratti**, dove compare nel cruscotto dell'app.
-
-<!-- TODO: trigger, Extract, Agent node, Add a new row, eventuale card Teams per i livelli Alto e Critico, con screenshot -->
-
 ## Esempi di utilizzo
 
 All'apertura della chat l'agente presenta il messaggio di benvenuto e i cinque suggerimenti.
@@ -444,7 +435,6 @@ Altre domande di prova e gli esiti attesi di tutti e cinque i contratti sono nel
 
 ??? info "Documentazione ufficiale"
 	- [Aggiungere tool a un agente](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-tools-custom-agent)
-	- [Panoramica workflow](https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview)
 
 ??? info "Contattaci"
 	Gli agenti proposti sono pensati come **primi use case**, utili a prendere confidenza con gli strumenti **in modo pratico**.  Per avere un confronto approfondito, supporto diretto, o condividere del feedback, **consigliamo il contatto con il team** Computer Gross. Per conttarci fare riferimento alla pagina: [**concierge.computergross.it/contattaci**](https://concierge.computergross.it/contattaci/).

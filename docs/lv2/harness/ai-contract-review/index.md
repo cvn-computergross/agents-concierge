@@ -15,11 +15,10 @@ La soluzione è composta da:
 - l'agente **AI Contract Review**, costruito con il **Microsoft Copilot harness**;
 - due **Skill** con script Python: *zava-rischio-contratti*, che calcola esito per clausola, punteggio, livello, approvazione e scadenza, e *zava-proposte-modifica*, che prepara le proposte e la bozza di email alla controparte dal clausolario;
 - una knowledge base **Foundry IQ** (`kb-zava-legale`) con playbook contrattuale, clausolario, matrice di approvazione, procedura di revisione e protezione dei dati nei contratti;
-- quattro tabelle **Dataverse** (*Contratti*, *Controparti*, *Rilievi*, *Deroghe*) e l'app model-driven **Zava Ufficio legale**, con un cruscotto che mostra contratti da lavorare, livelli di rischio e deroghe concesse;
-- un **Workflow** che riceve i contratti via email e registra l'esito della revisione *(in preparazione)*.
+- quattro tabelle **Dataverse** (*Contratti*, *Controparti*, *Rilievi*, *Deroghe*) e l'app model-driven **Zava Ufficio legale**, con un cruscotto che mostra contratti da lavorare, livelli di rischio e deroghe concesse.
 
 !!! warning "Preview"
-	Alcune funzioni usate (Foundry IQ, skill, workflow) sono in preview: menu e nomi possono cambiare.
+	Alcune funzioni usate (Foundry IQ, skill) sono in preview: menu e nomi possono cambiare.
 
 ## Soluzione
 
