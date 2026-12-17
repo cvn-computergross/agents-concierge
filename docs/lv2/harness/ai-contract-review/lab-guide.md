@@ -159,9 +159,6 @@ Navigare all'interno di [Copilot Studio](https://copilotstudio.microsoft.com/) e
 AI Contract Review
 ```
 
-!!! note "Nome dell'agente"
-	Il nome del catalogo, *AI Contract Review and Risk Identification Agent*, supera la lunghezza ammessa dal campo: si usa la forma breve. Nelle istruzioni il Ruolo mantiene il nome completo.
-
 - **Descrizione**:
 
 ```
