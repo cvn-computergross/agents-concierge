@@ -66,23 +66,8 @@ Quali sono i rischi principali del contratto con Nuvola Gestionale?
 2. Lo script di *zava-rischio-contratti* segnala una linea rossa (trasferimento dei dati personali negli Stati Uniti senza clausole contrattuali tipo) e tre clausole fuori playbook: tetto di responsabilità al 25%, anticipo del 100% del canone, rinnovo tacito di 24 mesi con disdetta a 180 giorni
 3. Restituisce livello **Alto**, approvazione di Responsabile Ufficio legale e CFO, scadenza a 7 giorni lavorativi, con il riferimento al playbook per ogni rilievo
 
-<!-- TODO: screenshot della risposta in chat (Contratti-Chat-Rischi.png) quando l'agente è completo -->
-
-### Deroghe già concesse a una controparte
-
-**Richiesta**
-
-```
-Con Elettronica Vela abbiamo mai concesso deroghe? Se sì, su quali clausole?
-```
-
-**Comportamento dell'agente**
-
-1. Legge le deroghe della controparte da Dataverse
-2. Risponde con la garanzia di 12 mesi concessa nel contratto CTR-2025-031, approvata da Responsabile Ufficio legale e CFO
-3. Ricorda che la deroga è un precedente utile in trattativa ma non vale per il nuovo addendum
-
-<!-- TODO: screenshot della risposta in chat (Contratti-Chat-Deroghe.png) quando i tool Dataverse sono collegati -->
+![Esito](assets/Contratti-Chat-Nuvola1.png)
+![Clausole dalla più grave](assets/Contratti-Chat-Nuvola3.png)
 
 ## Get started
 

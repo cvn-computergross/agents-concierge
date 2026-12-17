@@ -428,15 +428,19 @@ La risposta riporta livello **Basso** (1 punto, nessuna linea rossa), approvazio
 ![Risposta, rilievi e approvazione](assets/Contratti-Chat-Risposta2.png)
 ![Risposta, proposta e bozza di email](assets/Contratti-Chat-Risposta3.png)
 
-Le domande della cartella `test` del kit (`LEG-006-domande.csv`) e gli esiti attesi dei cinque contratti (`LEG-006-esiti-attesi.csv`) permettono di verificare il comportamento dell'agente:
+**Contratto di servizi cloud**: con `02-servizi-cloud-nuvola-gestionale.pdf` allegato si chiede la revisione completa, con punteggio e scadenza.
 
-- **Plastiche Orione**, fornitura: livello Basso, una sola clausola in fallback (pagamento a 30 giorni), approva il Responsabile Ufficio legale;
-- **Nuvola Gestionale**, servizi cloud: livello Alto, una linea rossa sui dati personali, approvano Responsabile Ufficio legale e CFO;
-- **Termoclima Aldini**, vendita a partner: livello Critico, tre linee rosse, approva l'Amministratore Delegato;
-- **Brianza Sensori**, accordo di riservatezza: livello Medio, obbligo a carico della sola Zava e durata di 7 anni;
-- **Elettronica Vela**, addendum di rinnovo: livello Medio, con il precedente della deroga sulla garanzia.
+![Richiesta su Nuvola Gestionale](assets/Contratti-Chat-Nuvola-Richiesta.png)
 
-<!-- TODO: screenshot Contratti-Chat-*.png -->
+La risposta riporta livello **Alto** (23 punti, una linea rossa), approvazione di Responsabile Ufficio legale e CFO, scadenza a 7 giorni lavorativi e la controparte ancora *In qualifica*. La linea rossa è il trasferimento dei dati personali negli Stati Uniti senza decisione di adeguatezza né clausole contrattuali tipo (LEG-001 §4.9, LEG-005); pagamento anticipato, tetto di responsabilità al 25% e rinnovo tacito di 24 mesi sono fuori playbook. Le proposte di modifica sono divise in obbligatorie, da negoziare e opzionali, e la bozza di email non viene inviata.
+
+![Esito](assets/Contratti-Chat-Nuvola1.png)
+![Termini chiave](assets/Contratti-Chat-Nuvola2.png)
+![Clausole dalla più grave](assets/Contratti-Chat-Nuvola3.png)
+![Proposte di modifica](assets/Contratti-Chat-Nuvola4.png)
+![Bozza di email](assets/Contratti-Chat-Nuvola5.png)
+
+Altre domande di prova e gli esiti attesi di tutti e cinque i contratti sono nella cartella `test` del kit (`LEG-006-domande.csv`, `LEG-006-esiti-attesi.csv`).
 
 ??? info "Documentazione ufficiale"
 	- [Aggiungere tool a un agente](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-tools-custom-agent)
