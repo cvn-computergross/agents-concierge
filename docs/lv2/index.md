@@ -98,3 +98,10 @@ Supporta la produttività adattandosi alle abitudini dell’utente e integrandos
 **Descrizione**: Confronta i CV dell'archivio SharePoint con criteri espliciti tramite la skill *CV Screening* e notifica il canale Teams con il workflow *Notify Teams Applicant channel*.
 
 ➡️[Vai alla documentazione](harness/talent-scout/index.md)
+
+### **AI Contract Review**
+**Categorie**: Legale, Contratti, Dataverse
+
+**Descrizione**: Assistente dell'Ufficio legale per la prima revisione dei contratti: confronta le clausole con il playbook tramite una *Skill* con script Python che calcola livello di rischio, approvazione e scadenza, prepara le proposte di modifica dal clausolario, ritrova le deroghe in *Dataverse* e risponde sulle regole con la knowledge base *Foundry IQ*.
+
+➡️[Vai alla documentazione](harness/ai-contract-review/index.md)

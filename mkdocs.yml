@@ -81,3 +81,6 @@ nav:
     - Talent Scout CH:
       - Panoramica: lv2/harness/talent-scout/index.md
       - Setup Guide: lv2/harness/talent-scout/lab-guide.md
+    - AI Contract Review:
+      - Panoramica: lv2/harness/ai-contract-review/index.md
+      - Setup Guide: lv2/harness/ai-contract-review/lab-guide.md
