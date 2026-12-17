@@ -418,6 +418,10 @@ All'apertura della chat l'agente presenta il messaggio di benvenuto e i cinque s
 
 ![Revisione di un contratto](assets/Contratti-Chat-Rivedi.png)
 
+Durante la revisione il pannello dell'attività mostra i passi: la skill `zava-rischio-contratti`, la lettura del PDF allegato (skill di sistema *analyzing-pdf*) e i tool `LeggiDeroghe` e `LeggiControparti` per controllare la controparte.
+
+![Attività dell'agente](assets/Contratti-Chat-Attivita.png)
+
 <!-- TODO: screenshot della risposta completa per Plastiche Orione -->
 
 Le domande della cartella `test` del kit (`LEG-006-domande.csv`) e gli esiti attesi dei cinque contratti (`LEG-006-esiti-attesi.csv`) permettono di verificare il comportamento dell'agente:
