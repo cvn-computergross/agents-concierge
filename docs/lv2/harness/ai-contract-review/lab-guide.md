@@ -313,8 +313,6 @@ Legge i contratti registrati: codice, controparte, tipo, stato, livello di risch
 zlg_codice,zlg_name,zlg_nomecontroparte,zlg_tipo,zlg_valoreannuo,zlg_duratamesi,zlg_statorevisione,zlg_livello,zlg_punteggio,zlg_lineerosse,zlg_approvazione,zlg_scadenzarevisione
 ```
 
-<!-- TODO: verificare in tenant la parte finale di Select columns (nello screenshot è troncata dopo zlg_ap...) -->
-
 ![Tool LeggiContratti](assets/Contratti-Tool-Contratti.png)
 ![Select columns di LeggiContratti](assets/Contratti-Tool-Contratti-Colonne.png)
 ![Parametri opzionali di LeggiContratti](assets/Contratti-Tool-Contratti-Opzioni.png)
@@ -329,9 +327,11 @@ Legge le controparti e il loro stato di qualifica.
 ```
 
 - **Table name**: *Custom*, `Controparti`
-- **Row count**: *Custom*, `200`
+- **Optional parameters > Select columns**: *Custom*
 
-<!-- TODO: Select columns di LeggiControparti, se impostato in tenant -->
+```
+zlg_name,zlg_partitaiva,zlg_tipo,zlg_referente,zlg_statoqualifica
+```
 
 ![Tool LeggiControparti](assets/Contratti-Tool-Controparti.png)
 ![Row count di LeggiControparti](assets/Contratti-Tool-Controparti-RowCount.png)
