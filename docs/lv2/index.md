@@ -99,9 +99,48 @@ Supporta la produttività adattandosi alle abitudini dell’utente e integrandos
 
 ➡️[Vai alla documentazione](harness/talent-scout/index.md)
 
+### **Ticket Triage Manager**
+**Categorie**: Customer Service, Ticketing, Autonomo
+
+**Descrizione**: Un *Workflow* intercetta le email di supporto e le passa all'agente, che le classifica per categoria, priorità e team con due *Skill* con script Python e la knowledge base *Foundry IQ*, calcola le scadenze SLA e salva il ticket in Dataverse; le urgenze arrivano al team come card in Teams.
+
+➡️[Vai alla documentazione](harness/ticket-triage-manager/index.md)
+
+### **Client Onboarding Coordinator**
+**Categorie**: Customer Success, Onboarding, Dataverse
+
+**Descrizione**: Assistente del team Customer Success per l'onboarding dei partner: legge le pratiche da *Dataverse*, ne calcola ritardo e rischio con una *Skill* con script Python e prepara promemoria ed escalation dai modelli aziendali, con la knowledge base *Foundry IQ*.
+
+➡️[Vai alla documentazione](harness/client-onboarding-coordinator/index.md)
+
+### **Document Processing Analyst**
+**Categorie**: Operations, Amministrazione, Document Intelligence
+
+**Descrizione**: Un *Workflow* legge le fatture dei fornitori arrivate via email con il nodo *Extract* e le passa all'agente, che le valida con una *Skill* con script Python e la knowledge base *Foundry IQ*: totali, anagrafica, IBAN, duplicati e soglie. L'esito va in Dataverse e le fatture da rivedere arrivano come card in Teams.
+
+➡️[Vai alla documentazione](harness/document-processing-analyst/index.md)
+
 ### **AI Contract Review**
 **Categorie**: Legale, Contratti, Dataverse
 
 **Descrizione**: Assistente dell'Ufficio legale per la prima revisione dei contratti: confronta le clausole con il playbook tramite una *Skill* con script Python che calcola livello di rischio, approvazione e scadenza, prepara le proposte di modifica dal clausolario, ritrova le deroghe in *Dataverse* e risponde sulle regole con la knowledge base *Foundry IQ*.
 
 ➡️[Vai alla documentazione](harness/ai-contract-review/index.md)
+
+## Customer Conversation Harness
+
+Agenti rivolti ai clienti finali, pubblicati come chat sul sito o su un numero di telefono: un agente primario lavora con sub-agent specializzati e, se non risolve, passa la conversazione a un operatore. Per maggiori informazioni consultare la [documentazione ufficiale](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/overview-customer-conversation).
+
+### **Customer Care Assistant**
+**Categorie**: Customer Service, Chat web
+
+**Descrizione**: Assistente clienti 24/7 con harness *Customer Conversation*: risponde su FAQ e policy dalla knowledge base *Foundry IQ*, controlla lo stato degli ordini tramite *Workflow* e passa i casi complessi a un operatore con *Handoff by email*, guidato da due *Skill*.
+
+➡️[Vai alla documentazione](customer-conversation/customer-care-assistant/index.md)
+
+### **Commerce Support Advisor**
+**Categorie**: Customer Service, E-commerce, Vendita
+
+**Descrizione**: Consulente dello shop online: consiglia e confronta prodotti dalle schede *Foundry IQ*, legge prezzo e disponibilità con un *Workflow* e apre i casi di reso dopo aver verificato l'ordine, guidato da due *Skill*.
+
+➡️[Vai alla documentazione](customer-conversation/commerce-support-advisor/index.md)

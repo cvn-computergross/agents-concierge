@@ -33,7 +33,7 @@ Una volta in possesso di un valido account Microsoft 365, occorre fare accesso a
 
 Usando lo stesso account usato nel punto precedente, è possibile attivare un piano gratuito per sviluppatori in modo da avere un ambiente sicuro e slegato dai dati aziendali, utile a fare i propri test.
 
-1. Fare login all'interno del portale https://aka.ms/PowerAppsDevPlan
+1. Fare login all'interno del portale [aka.ms/PowerAppsDevPlan](https://aka.ms/PowerAppsDevPlan)
 2. Inserire l'indirizzo mail utilizzato nei precedenti punti ed attivare la prova
 3. Questo genererà un ambiente con il vostro nome, che sarà possibile visualizzare in alto a destra rispetto all'interfaccia di Power Apps o Copilot Studio. Ad esempio `Mario Rossi's environment`
 
