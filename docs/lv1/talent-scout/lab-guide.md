@@ -77,4 +77,4 @@ Nella knowledge base aggiungere i file contenuti in questo .zip:
 
 ## Scopri la versione avanzata con Copilot Studio
 
-→ **[Talent Scout · v2](../../lv2/talent-scout/index.md)**
+→ **[Talent Scout · v2](../../lv2/standard/talent-scout/index.md)**

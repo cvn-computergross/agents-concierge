@@ -55,14 +55,14 @@ Le tabelle Dataverse (*Trasferta*, *Spesa*, *Categoria spesa*, *Dipendente*) dev
 
 È possibile scaricare la solution (solo le tabelle Dataverse) premendo il link sottostante, e importarla da [Power Apps](https://make.powerapps.com/) > **Solutions** > **Import solution**:
 
--> [Scarica la solution (ZIP)](../../downloads/trasferte-zava/GestioneTrasferte_1_0_0_14.zip)
+-> [Scarica la solution (ZIP)](../../../downloads/trasferte-zava/GestioneTrasferte_1_0_0_14.zip)
 
 ## Creazione Agente da Copilot Studio
 
 Per iniziare, accedi a [https://copilotstudio.microsoft.com/](https://copilotstudio.microsoft.com/) assicurandoti di essere nello **stesso ambiente** in cui sono state create le tabelle e, dal menu laterale sinistro, seleziona la voce **Agents**.
 Poiché in questa guida utilizzeremo una configurazione manuale, scegli l'opzione `Create blank agent`, situata nella parte superiore della pagina.
 
-![Provisioning](../../assets/Provisioning.png)
+![Provisioning](../../../assets/Provisioning.png)
 
 Finito il provisioning dell'agente premere `Edit` nel box **Details** e modificare **Nome** e **Descrizione**:
 

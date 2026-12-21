@@ -68,4 +68,4 @@ Verifica che:
 
 ## Scopri la versione avanzata con Copilot Studio
 
-→ **[Postman · v2](../../lv2/postman/index.md)**
+→ **[Postman · v2](../../lv2/standard/postman/index.md)**

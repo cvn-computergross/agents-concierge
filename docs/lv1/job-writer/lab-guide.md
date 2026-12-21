@@ -121,4 +121,4 @@ L'agente a questo punto sarà pienamente funzionante e sarà possibile testarlo 
 
 ## Scopri la versione avanzata con Copilot Studio
 
-→ **[Job Writer · v2](../../lv2/job-writer/index.md)**
+→ **[Job Writer · v2](../../lv2/standard/job-writer/index.md)**

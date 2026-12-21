@@ -45,7 +45,7 @@ Per questo caso d'uso è stato utilizzato un sito SharePoint. E' possibile repli
 	- **Privacy**, **Language** a piacere
 4. Nella cartella Documents caricare i seguenti Cv demo:
 
--> [Scarica il materiale demo](../../downloads/talent-scout/Cv-demo.zip)
+-> [Scarica il materiale demo](../../../downloads/talent-scout/Cv-demo.zip)
 
 ###  Creazione del canale su Teams
 
@@ -73,7 +73,7 @@ Navigare all'interno di [Copilot Studio](https://copilotstudio.microsoft.com/) e
 Accedendo alla sezione **Agents**, viene inizialmente proposta la schermata di configurazione conversazionale. 
 Sebbene questa modalità consenta di creare rapidamente un agente, in questa guida procederemo con una configurazione manuale; per questo motivo, selezionare l’opzione `Create blank agent` disponibile nella parte superiore della pagina.
 
-![Provisioning](../../assets/Provisioning.png)
+![Provisioning](../../../assets/Provisioning.png)
 
 Finito il provisioning dell'agente modificare **Nome** e **Descrizione**:
 

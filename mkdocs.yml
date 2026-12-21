@@ -6,6 +6,40 @@ markdown_extensions:
 - admonition
 - pymdownx.details
 - pymdownx.superfences
+plugins:
+- search
+- redirects:
+    redirect_maps:
+      lv2/agenda-pilot/index.md: lv2/standard/agenda-pilot/index.md
+      lv2/agenda-pilot/lab-guide.md: lv2/standard/agenda-pilot/lab-guide.md
+      lv2/job-writer/index.md: lv2/standard/job-writer/index.md
+      lv2/job-writer/lab-guide.md: lv2/standard/job-writer/lab-guide.md
+      lv2/maps-agent/index.md: lv2/standard/maps-agent/index.md
+      lv2/maps-agent/lab-guide.md: lv2/standard/maps-agent/lab-guide.md
+      lv2/planner-buddy/index.md: lv2/standard/planner-buddy/index.md
+      lv2/planner-buddy/lab-guide.md: lv2/standard/planner-buddy/lab-guide.md
+      lv2/postman/index.md: lv2/standard/postman/index.md
+      lv2/postman/lab-guide.md: lv2/standard/postman/lab-guide.md
+      lv2/talent-scout/index.md: lv2/standard/talent-scout/index.md
+      lv2/talent-scout/lab-guide.md: lv2/standard/talent-scout/lab-guide.md
+      lv2/tech-support/index.md: lv2/standard/tech-support/index.md
+      lv2/tech-support/lab-guide.md: lv2/standard/tech-support/lab-guide.md
+      lv2/trasferte-zava/index.md: lv2/standard/trasferte-zava/index.md
+      lv2/trasferte-zava/lab-guide.md: lv2/standard/trasferte-zava/lab-guide.md
+      lv2/harness/client-onboarding-coordinator/index.md: lv2/microsoft/client-onboarding-coordinator/index.md
+      lv2/harness/client-onboarding-coordinator/lab-guide.md: lv2/microsoft/client-onboarding-coordinator/lab-guide.md
+      lv2/harness/document-processing-analyst/index.md: lv2/microsoft/document-processing-analyst/index.md
+      lv2/harness/document-processing-analyst/lab-guide.md: lv2/microsoft/document-processing-analyst/lab-guide.md
+      lv2/harness/job-writer/index.md: lv2/microsoft/job-writer/index.md
+      lv2/harness/job-writer/lab-guide.md: lv2/microsoft/job-writer/lab-guide.md
+      lv2/harness/postman/index.md: lv2/microsoft/postman/index.md
+      lv2/harness/postman/lab-guide.md: lv2/microsoft/postman/lab-guide.md
+      lv2/harness/talent-scout/index.md: lv2/microsoft/talent-scout/index.md
+      lv2/harness/talent-scout/lab-guide.md: lv2/microsoft/talent-scout/lab-guide.md
+      lv2/harness/tech-support/index.md: lv2/microsoft/tech-support/index.md
+      lv2/harness/tech-support/lab-guide.md: lv2/microsoft/tech-support/lab-guide.md
+      lv2/harness/ticket-triage-manager/index.md: lv2/microsoft/ticket-triage-manager/index.md
+      lv2/harness/ticket-triage-manager/lab-guide.md: lv2/microsoft/ticket-triage-manager/lab-guide.md
 theme:
   name: material
   features:
@@ -45,51 +79,51 @@ nav:
   - Lista Agenti: lv2/index.md
   - Standard Harness:
     - Tech Support (v2):
-      - Panoramica: lv2/tech-support/index.md
-      - Setup Guide: lv2/tech-support/lab-guide.md
+      - Panoramica: lv2/standard/tech-support/index.md
+      - Setup Guide: lv2/standard/tech-support/lab-guide.md
     - Job Writer (v2):
-      - Panoramica: lv2/job-writer/index.md
-      - Setup Guide: lv2/job-writer/lab-guide.md
+      - Panoramica: lv2/standard/job-writer/index.md
+      - Setup Guide: lv2/standard/job-writer/lab-guide.md
     - Postman (v2):
-      - Panoramica: lv2/postman/index.md
-      - Setup Guide: lv2/postman/lab-guide.md
+      - Panoramica: lv2/standard/postman/index.md
+      - Setup Guide: lv2/standard/postman/lab-guide.md
     - Talent Scout (v2):
-      - Panoramica: lv2/talent-scout/index.md
-      - Setup Guide: lv2/talent-scout/lab-guide.md
+      - Panoramica: lv2/standard/talent-scout/index.md
+      - Setup Guide: lv2/standard/talent-scout/lab-guide.md
     - Planner Buddy:
-      - Panoramica: lv2/planner-buddy/index.md
-      - Setup Guide: lv2/planner-buddy/lab-guide.md
+      - Panoramica: lv2/standard/planner-buddy/index.md
+      - Setup Guide: lv2/standard/planner-buddy/lab-guide.md
     - Agenda Pilot:
-      - Panoramica: lv2/agenda-pilot/index.md
-      - Setup Guide: lv2/agenda-pilot/lab-guide.md
+      - Panoramica: lv2/standard/agenda-pilot/index.md
+      - Setup Guide: lv2/standard/agenda-pilot/lab-guide.md
     - Maps Agent:
-      - Panoramica: lv2/maps-agent/index.md
-      - Setup Guide: lv2/maps-agent/lab-guide.md
+      - Panoramica: lv2/standard/maps-agent/index.md
+      - Setup Guide: lv2/standard/maps-agent/lab-guide.md
     - Assistente Trasferte Zava:
-      - Panoramica: lv2/trasferte-zava/index.md
-      - Setup Guide: lv2/trasferte-zava/lab-guide.md
+      - Panoramica: lv2/standard/trasferte-zava/index.md
+      - Setup Guide: lv2/standard/trasferte-zava/lab-guide.md
   - Microsoft Harness:
     - Tech Support CH:
-      - Panoramica: lv2/harness/tech-support/index.md
-      - Setup Guide: lv2/harness/tech-support/lab-guide.md
+      - Panoramica: lv2/microsoft/tech-support/index.md
+      - Setup Guide: lv2/microsoft/tech-support/lab-guide.md
     - Job Writer CH:
-      - Panoramica: lv2/harness/job-writer/index.md
-      - Setup Guide: lv2/harness/job-writer/lab-guide.md
+      - Panoramica: lv2/microsoft/job-writer/index.md
+      - Setup Guide: lv2/microsoft/job-writer/lab-guide.md
     - Postman CH:
-      - Panoramica: lv2/harness/postman/index.md
-      - Setup Guide: lv2/harness/postman/lab-guide.md
+      - Panoramica: lv2/microsoft/postman/index.md
+      - Setup Guide: lv2/microsoft/postman/lab-guide.md
     - Talent Scout CH:
-      - Panoramica: lv2/harness/talent-scout/index.md
-      - Setup Guide: lv2/harness/talent-scout/lab-guide.md
+      - Panoramica: lv2/microsoft/talent-scout/index.md
+      - Setup Guide: lv2/microsoft/talent-scout/lab-guide.md
     - Ticket Triage Manager:
-      - Panoramica: lv2/harness/ticket-triage-manager/index.md
-      - Setup Guide: lv2/harness/ticket-triage-manager/lab-guide.md
+      - Panoramica: lv2/microsoft/ticket-triage-manager/index.md
+      - Setup Guide: lv2/microsoft/ticket-triage-manager/lab-guide.md
     - Client Onboarding Coordinator:
-      - Panoramica: lv2/harness/client-onboarding-coordinator/index.md
-      - Setup Guide: lv2/harness/client-onboarding-coordinator/lab-guide.md
+      - Panoramica: lv2/microsoft/client-onboarding-coordinator/index.md
+      - Setup Guide: lv2/microsoft/client-onboarding-coordinator/lab-guide.md
     - Document Processing Analyst:
-      - Panoramica: lv2/harness/document-processing-analyst/index.md
-      - Setup Guide: lv2/harness/document-processing-analyst/lab-guide.md
+      - Panoramica: lv2/microsoft/document-processing-analyst/index.md
+      - Setup Guide: lv2/microsoft/document-processing-analyst/lab-guide.md
   - Customer Conversation Harness:
     - Customer Care Assistant:
       - Panoramica: lv2/customer-conversation/customer-care-assistant/index.md

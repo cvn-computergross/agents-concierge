@@ -87,7 +87,7 @@ Talent Scout CH confronta i CV dell'archivio SharePoint con criteri di lavoro es
 Recarsi nelle impostazioni di linguaggio per aggiungere la lingua italiana.
 Andare su **Languages** premere su **Add language** e selezionare **Italian (Italy) (it-IT)** .
 
-![Italian](../../postman/assets/Postmanv2-Lingua.png)
+![Italian](../../standard/postman/assets/Postmanv2-Lingua.png)
 
 Nel pannello delle impostazioni dell'agente verificare inoltre:
 

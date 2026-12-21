@@ -81,7 +81,7 @@ Come fonte di conoscenza utilizzeremo dei semplici documenti che simulano delle 
 
 Siccome l'indicizzazione dei contenuti all'interno di siti SharePoint appena creati potrebbe richiedere tempo, caricare i file direttamente tramite *Upload file*. I file usati per questo esempio possono essere scaricati al link sottostante:
 
--> [Scarica i materiali demo (ZIP)](../../downloads/tech-support/tech-support-demo-material.zip)
+-> [Scarica i materiali demo (ZIP)](../../../downloads/tech-support/tech-support-demo-material.zip)
 
 ![Step 03](assets/ts-v2-3.webp)
 

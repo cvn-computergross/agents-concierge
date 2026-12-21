@@ -37,7 +37,7 @@ Accedi a [Copilot Studio](https://copilotstudio.microsoft.com/) e, dal pannello 
 Una volta entrato, viene mostrata per prima l’interfaccia dedicata alla configurazione tramite approccio conversazionale.  
 Poiché in questa guida creeremo l’agente partendo da zero, clicca sull’opzione `Create blank agent` posizionata nella parte alta della pagina.
 
-![Provisioning](../../assets/Provisioning.png)
+![Provisioning](../../../assets/Provisioning.png)
 
 Finito il provisioning dell'agente modificare **Nome** e **Descrizione**:
 
