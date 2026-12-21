@@ -8,7 +8,7 @@
 
 Chi compra online vuole risposte precise prima e dopo l'acquisto: quale modello scegliere, se è compatibile con il proprio impianto, quanto costa, se è disponibile e, se qualcosa va storto, come restituirlo. Sono domande che richiedono di consultare schede tecniche, listino e policy, spesso fuori dall'orario del negozio.
 
-**Commerce Support Advisor** è il consulente virtuale dello shop: aiuta il cliente a scegliere il prodotto giusto e gestisce i resi. È costruito con l'harness **Customer Conversation** di Copilot Studio. Lo stato degli ordini non è di sua competenza: lo gestisce [Customer Care Assistant](../customer-care-assistant/index.md).
+**Commerce Support Advisor** è il consulente virtuale dello shop: aiuta il cliente a scegliere il prodotto giusto e gestisce i resi. È costruito con l'harness **Customer Conversation** di Copilot Studio. Lo stato degli ordini non è di sua competenza: il cliente viene indirizzato all'assistenza clienti Zava.
 
 L'agente è composto da:
 

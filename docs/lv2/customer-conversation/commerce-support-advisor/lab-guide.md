@@ -127,7 +127,7 @@ Commerce Support Advisor è l'agente di **vendita e resi**: consiglia i prodotti
 Servono tre tabelle Dataverse:
 
 - `Prodotto` (nome logico `zava_prodotto`) con le colonne `Codice`, `NomeProdotto`, `PrezzoListino` e `Giacenza`, popolata con i 6 prodotti di `dati/prodotti.xlsx` del kit. Nell'import la colonna `Nome` del file va abbinata a mano a `NomeProdotto`.
-- `Ordine` (nome logico `zava_ordine`) con `NumeroOrdine` ed `Email`, popolata con i 240 ordini di `dati/ordini.xlsx`. Serve solo a verificare l'ordine prima di aprire un reso.
+- `Ordine` (nome logico `zava_ordine`) con `NumeroOrdine` ed `Email`, popolata con i 240 ordini di `dati/ordini.xlsx`. Serve solo a verificare l'ordine prima di aprire un reso. Se è già stata creata per [Customer Care Assistant](../customer-care-assistant/lab-guide.md#prerequisiti-specifici), con le colonne aggiuntive `Stato`, `DataConsegnaPrevista` e `Tracking`, riusarla senza reimportare i dati.
 - `Caso` (nome logico `zava_caso`) con `NumeroCaso`, `NumeroOrdine`, `Email`, `Motivo` e `Stato`. Parte vuota: la riempie il workflow `CreaCasoReso`.
 
 Serve anche una casella email di test per il passaggio all'operatore.

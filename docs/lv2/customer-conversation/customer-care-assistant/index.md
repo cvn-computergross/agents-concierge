@@ -8,7 +8,7 @@
 
 Le richieste dei clienti sono spesso ripetitive (spedizioni, resi, stato degli ordini, appuntamenti) e arrivano anche fuori orario. Con un team piccolo, le risposte rallentano e i casi complessi si confondono con quelli semplici.
 
-**Customer Care Assistant** è un assistente clienti per il sito web, costruito con l'harness **Customer Conversation** di Copilot Studio. Gestisce in autonomia FAQ, stato ordini, prenotazione appuntamenti e troubleshooting di base, e passa i casi complessi a un operatore con il contesto.
+**Customer Care Assistant** è un assistente clienti per il sito web, costruito con l'harness **Customer Conversation** di Copilot Studio. Gestisce in autonomia FAQ, stato ordini e troubleshooting di base; per gli appuntamenti raccoglie i dati e passa la richiesta a un operatore, e passa a un operatore con il contesto anche i casi complessi.
 
 L'agente è composto da:
 
@@ -21,7 +21,7 @@ L'agente è composto da:
 Obiettivo indicato dal catalogo: automatizzare il 50-80% delle richieste di primo livello. KPI: first call resolution, ticket deflection rate, tempo di risposta.
 
 !!! warning "Preview"
-	L'harness Customer Conversation è in preview. La guida non è ancora stata eseguita in un tenant: validarla in un ambiente di sviluppo.
+	L'harness Customer Conversation è in preview: menu e nomi possono cambiare.
 
 ## Soluzione
 
