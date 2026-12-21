@@ -23,7 +23,7 @@ La soluzione è composta da:
 ## Soluzione
 
 1. Il team chiede quali pratiche sono in ritardo o a rischio: l'agente legge le pratiche aperte da Dataverse
-2. Lo script di *zava-rischio-onboarding* calcola giorno del percorso e ritardo rispetto alle tappe (documenti entro il giorno 3, corso entro il giorno 7, primo ordine entro il giorno 14) e assegna il rischio: alto per ritardi oltre 5 giorni, documenti obbligatori mancanti o nessun ordine dopo il giorno 14
+2. Lo script di *zava-rischio-onboarding* calcola giorno del percorso e ritardo rispetto alle tappe (documenti entro il giorno 3, account entro il giorno 4, corso entro il giorno 7, primo ordine entro il giorno 14, questionario al giorno 30) e assegna il rischio: alto per ritardi oltre 5 giorni, documenti obbligatori mancanti oltre il giorno 3 o nessun ordine dopo il giorno 14
 3. Per ogni pratica l'agente indica cosa manca, il motivo del rischio e la prossima azione, con le pratiche più critiche in cima
 4. Su richiesta prepara il promemoria per il partner o l'escalation interna dai modelli aziendali: se manca un dato, lo segnala invece di inventarlo
 5. Le domande su piani, sconti, documenti e corso trovano risposta nella knowledge base, con il documento citato
@@ -32,6 +32,8 @@ La soluzione è composta da:
 ## Esempio di utilizzo
 
 ### Pratiche a rischio
+
+I risultati si riferiscono alla data del 15/12/2026: lo script calcola giorni e ritardi rispetto al giorno in cui viene eseguito.
 
 **Richiesta**
 

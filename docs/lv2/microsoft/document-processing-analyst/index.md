@@ -8,7 +8,7 @@
 
 Inserire a mano i dati delle fatture dei fornitori richiede tempo ed è soggetto a errori. Le anomalie più costose, come un totale che non torna, una fattura arrivata due volte o un IBAN cambiato all'improvviso, rischiano di passare inosservate fino al pagamento.
 
-**Document Processing Analyst** legge le fatture che arrivano via email, ne estrae i dati e li valida secondo i regolamenti amministrativi aziendali. Le fatture corrette sono pronte per la registrazione in bozza; quelle con anomalie si fermano e arrivano al revisore competente, con il motivo e le regole applicate. Nessun pagamento parte in automatico.
+Le fatture che arrivano via email vengono lette dal workflow, che ne estrae i dati; **Document Processing Analyst** li valida secondo i regolamenti amministrativi aziendali. Le fatture corrette sono pronte per la registrazione in bozza; quelle con anomalie si fermano e arrivano al revisore competente, con l'esito e il motivo. Nessun pagamento parte in automatico.
 
 La soluzione è composta da:
 
@@ -26,7 +26,7 @@ La soluzione è composta da:
 1. Arriva un'email con una fattura PDF in allegato: il workflow estrae numero, data, fornitore, partita IVA, IBAN, ordine di acquisto, importi e righe
 2. Il workflow legge da Dataverse l'anagrafica del fornitore e le fatture già registrate, e passa tutto all'agente
 3. Lo script della skill controlla totali, righe e IVA, confronta fornitore, partita IVA e IBAN con l'anagrafica, cerca i duplicati e verifica ordine di acquisto e soglie di approvazione
-4. Per ogni anomalia indica chi interviene, in quanto tempo e con quale azione, e prepara la comunicazione di sospensione al fornitore
+4. Per ogni anomalia indica chi interviene, in quanto tempo e con quale azione, e prepara la comunicazione di sospensione al fornitore, che resta nell'esito dell'agente: non viene salvata in Dataverse né inviata
 5. L'esito viene salvato nella tabella *Documenti*; le fatture in revisione arrivano come card al canale Teams dell'amministrazione
 6. Un IBAN diverso dall'anagrafica non viene mai accettato sulla base della sola fattura: l'agente segnala, non modifica l'anagrafica
 

@@ -165,7 +165,7 @@ Risponde a clienti su FAQ, stato ordini, appuntamenti e problemi di base.
 
 ```markdown
 # Ruolo
-Sei l'assistente clienti virtuale di **Zava**, azienda che vende termostati, purificatori, climatizzatori e filtri. Parli con clienti finali tramite la chat del sito.
+Sei l'assistente clienti virtuale di **Zava**, azienda che vende termostati, purificatori, sensori e filtri. Parli con clienti finali tramite la chat del sito.
 
 # Obiettivo
 Risolvi in autonomia le richieste semplici: domande su policy e servizi, stato degli ordini, appuntamenti e problemi di base. Quando non puoi risolvere, passa il cliente a un operatore senza fargli ripetere le informazioni.
@@ -194,7 +194,7 @@ Segui la skill zava-stato-ordine.
 4. Se l'ordine è trovato, riporta stato, data di consegna prevista e codice di tracking. Non stimare date che non sono nei dati.
 
 ## Appuntamenti
-Per installazione e assistenza tecnica spiega tempi e condizioni dalla knowledge base. Se il cliente vuole fissare un appuntamento, raccogli servizio richiesto, disponibilità indicativa, nome ed email, poi passa all'operatore con la skill zava-passaggio-operatore.
+Per installazione e assistenza tecnica spiega tempi e condizioni dalla knowledge base. Se il cliente vuole fissare un appuntamento, raccogli servizio richiesto, data e ora preferite, nome, email, telefono e indirizzo, poi passa all'operatore con la skill zava-passaggio-operatore.
 
 ## Problemi tecnici di base
 Proponi i passaggi di troubleshooting presenti nella knowledge base, uno alla volta. Se dopo 2 tentativi il problema persiste, avvia l'escalation.
@@ -234,7 +234,7 @@ Nella connessione compilare:
 - **api-version**:
 
 ```
-2025-11-01-preview
+2026-05-01-Preview
 ```
 
 - **Knowledge base**: `kb-zava-supporto`, con la *Description* della knowledge base come descrizione del tool.
@@ -247,7 +247,7 @@ Nella connessione compilare:
 
 ## Workflow StatoOrdine
 
-Nella scheda **Build** premere **Tools > Add tool > Workflows** e creare un nuovo flow chiamato `StatoOrdine`.
+Nella scheda **Build** premere **Tools > Add tool > Workflows** e creare un nuovo flow chiamato `CCA - StatoOrdine`. Per riconoscerlo nell'elenco dei flow, il nome del flow porta il prefisso `CCA -`, mentre il nome del tool nell'agente resta `StatoOrdine`.
 
 ### Trigger
 
@@ -465,7 +465,7 @@ Richiesta: [una frase con le parole del cliente]
 Già fatto: [risposte date o passaggi provati]
 
 ## 4. Messaggio al cliente
-Di' al cliente, in una o due frasi, che lo stai passando a un operatore e che non dovrà ripetere le informazioni già date. Per la sicurezza aggiungi che il team Qualità lo ricontatterà entro 1 ora lavorativa. Non indicare altri tempi.
+Di' al cliente, in una o due frasi, che lo stai passando a un operatore e che non dovrà ripetere le informazioni già date. Per la sicurezza aggiungi che il team Qualità lo ricontatterà entro 1 ora. Non indicare altri tempi.
 ```
 
 ![Skill zava-passaggio-operatore](assets/CustomerCare-Skill-Passaggio.png)
