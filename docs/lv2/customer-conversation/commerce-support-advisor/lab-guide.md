@@ -211,7 +211,7 @@ Nel pannello dell'agente, sezione **Microsoft IQ**, attivare **Foundry IQ**. Tra
 - **Connection**: la connessione Foundry IQ con autenticazione `Microsoft Entra ID Integrated` e, come endpoint, l'URL del servizio Search già usato da Foundry (`https://<nome>.search.windows.net`).
 - **Inputs**, entrambi con *Fill using* `Custom value`:
 	- **Knowledge Base Name**: `kb-zava-commerce`
-	- **API Version**: `2025-11-01-preview`
+	- **API Version**: `2026-05-01-Preview`
 - **Tools**: lasciare attivo **Allow all**.
 
 Premere **Save**.

@@ -27,7 +27,7 @@ Obiettivo indicato dal catalogo: automatizzare il 50-80% delle richieste di prim
 
 1. Per FAQ, policy e troubleshooting l'agente risponde solo dalla knowledge base e cita la fonte; se non trova la risposta lo dice e propone l'operatore
 2. Per gli ordini chiede numero ordine ed email e chiama *StatoOrdine*: se i due valori non corrispondono non mostra dati
-3. Per gli appuntamenti spiega tempi e condizioni dalla knowledge base, raccoglie servizio, disponibilità, nome ed email e passa la richiesta all'operatore
+3. Per gli appuntamenti spiega tempi e condizioni dalla knowledge base, raccoglie servizio, data e ora preferite, nome, email, telefono e indirizzo e passa la richiesta all'operatore
 4. Escala quando il cliente lo chiede, per reclami, rimborsi, problemi di sicurezza o dopo 2 tentativi falliti, con un riepilogo che evita al cliente di ripetere le informazioni
 
 ## Esempio di utilizzo

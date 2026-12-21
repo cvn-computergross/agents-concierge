@@ -194,7 +194,7 @@ Segui la skill zava-stato-ordine.
 4. Se l'ordine è trovato, riporta stato, data di consegna prevista e codice di tracking. Non stimare date che non sono nei dati.
 
 ## Appuntamenti
-Per installazione e assistenza tecnica spiega tempi e condizioni dalla knowledge base. Se il cliente vuole fissare un appuntamento, raccogli servizio richiesto, disponibilità indicativa, nome ed email, poi passa all'operatore con la skill zava-passaggio-operatore.
+Per installazione e assistenza tecnica spiega tempi e condizioni dalla knowledge base. Se il cliente vuole fissare un appuntamento, raccogli servizio richiesto, data e ora preferite, nome, email, telefono e indirizzo, poi passa all'operatore con la skill zava-passaggio-operatore.
 
 ## Problemi tecnici di base
 Proponi i passaggi di troubleshooting presenti nella knowledge base, uno alla volta. Se dopo 2 tentativi il problema persiste, avvia l'escalation.
@@ -234,7 +234,7 @@ Nella connessione compilare:
 - **api-version**:
 
 ```
-2025-11-01-preview
+2026-05-01-Preview
 ```
 
 - **Knowledge base**: `kb-zava-supporto`, con la *Description* della knowledge base come descrizione del tool.
@@ -247,7 +247,7 @@ Nella connessione compilare:
 
 ## Workflow StatoOrdine
 
-Nella scheda **Build** premere **Tools > Add tool > Workflows** e creare un nuovo flow chiamato `StatoOrdine`.
+Nella scheda **Build** premere **Tools > Add tool > Workflows** e creare un nuovo flow chiamato `CCA - StatoOrdine`. Per riconoscerlo nell'elenco dei flow, il nome del flow porta il prefisso `CCA -`, mentre il nome del tool nell'agente resta `StatoOrdine`.
 
 ### Trigger
 

@@ -369,8 +369,8 @@ Nel ramo **If** aggiungere l'azione Teams **Post card in a chat or channel**:
       "facts": [
         { "title": "Mittente", "value": "@{outputs('Add_a_new_row')?['body/zava_mittente']}" },
         { "title": "Team", "value": "@{outputs('Add_a_new_row')?['body/zava_team']}" },
-        { "title": "Responsabile", "value": "@{if(equals(outputs('Add_a_new_row')?['body/zava_team'], 'Qualità'), 'Francesca Villa', if(equals(outputs('Add_a_new_row')?['body/zava_team'], 'Supporto tecnico'), 'Andrea Colombo', if(equals(outputs('Add_a_new_row')?['body/zava_team'], 'Logistica'), 'Roberto Galli', if(equals(outputs('Add_a_new_row')?['body/zava_team'], 'Amministrazione'), 'Laura Bianchi', 'Chiara Fontana'))))}" },
-        { "title": "Canale", "value": "@{if(equals(outputs('Add_a_new_row')?['body/zava_team'], 'Qualità'), 'qualita-urgenze', if(equals(outputs('Add_a_new_row')?['body/zava_team'], 'Supporto tecnico'), 'supporto-tecnico', if(equals(outputs('Add_a_new_row')?['body/zava_team'], 'Logistica'), 'logistica', if(equals(outputs('Add_a_new_row')?['body/zava_team'], 'Amministrazione'), 'amministrazione', 'primo-livello'))))}" },
+        { "title": "Responsabile", "value": "[responsabile]" },
+        { "title": "Canale", "value": "[canale_teams]" },
         { "title": "Confidenza", "value": "@{outputs('Add_a_new_row')?['body/zava_confidenza']}" }
       ]
     },
@@ -390,7 +390,7 @@ Nel ramo **If** aggiungere l'azione Teams **Post card in a chat or channel**:
 ```
 
 !!! note "Tips"
-	La card legge i dati dalla riga appena creata (`outputs('Add_a_new_row')`), con i nomi logici delle colonne della tabella `Ticket`. Se l'azione Dataverse ha un altro nome, sostituire `Add_a_new_row` con quel nome, mettendo `_` al posto degli spazi. `replace(..., '"', '''')` trasforma le virgolette del testo in apostrofi, così non rompono il JSON della card.
+	Nei campi **Responsabile** e **Canale** della card sostituire `[responsabile]` e `[canale_teams]`, lasciando le virgolette, con i gettoni *responsabile* e *canale_teams* dell'**Agent** dal contenuto dinamico: li calcola la skill *zava-sla*. Il resto della card legge i dati dalla riga appena creata (`outputs('Add_a_new_row')`), con i nomi logici delle colonne della tabella `Ticket`. Se l'azione Dataverse ha un altro nome, sostituire `Add_a_new_row` con quel nome, mettendo `_` al posto degli spazi. `replace(..., '"', '''')` trasforma le virgolette del testo in apostrofi, così non rompono il JSON della card.
 
 ![Post card](assets/Triage-PostCard.png)
 
