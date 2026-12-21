@@ -120,13 +120,6 @@ Supporta la produttività adattandosi alle abitudini dell’utente e integrandos
 
 ➡️[Vai alla documentazione](harness/document-processing-analyst/index.md)
 
-### **AI Contract Review**
-**Categorie**: Legale, Contratti, Dataverse
-
-**Descrizione**: Assistente dell'Ufficio legale per la prima revisione dei contratti: confronta le clausole con il playbook tramite una *Skill* con script Python che calcola livello di rischio, approvazione e scadenza, prepara le proposte di modifica dal clausolario, ritrova le deroghe in *Dataverse* e risponde sulle regole con la knowledge base *Foundry IQ*.
-
-➡️[Vai alla documentazione](harness/ai-contract-review/index.md)
-
 ## Customer Conversation Harness
 
 Agenti rivolti ai clienti finali, pubblicati come chat sul sito o su un numero di telefono: un agente primario lavora con sub-agent specializzati e, se non risolve, passa la conversazione a un operatore. Per maggiori informazioni consultare la [documentazione ufficiale](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/overview-customer-conversation).

@@ -90,9 +90,6 @@ nav:
     - Document Processing Analyst:
       - Panoramica: lv2/harness/document-processing-analyst/index.md
       - Setup Guide: lv2/harness/document-processing-analyst/lab-guide.md
-    - AI Contract Review:
-      - Panoramica: lv2/harness/ai-contract-review/index.md
-      - Setup Guide: lv2/harness/ai-contract-review/lab-guide.md
   - Customer Conversation Harness:
     - Customer Care Assistant:
       - Panoramica: lv2/customer-conversation/customer-care-assistant/index.md
