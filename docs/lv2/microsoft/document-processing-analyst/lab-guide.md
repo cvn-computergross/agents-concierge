@@ -7,7 +7,7 @@
 	Alcune funzioni usate (workflow, Agent node, Foundry IQ) sono in preview: menu e nomi possono cambiare.
 
 !!! note "Kit Zava"
-	I documenti e i dati usati nella guida sono nel kit [Kit-demo-Zava.zip](../../../downloads/harness/zava/Kit-demo-Zava.zip): cartelle `kb-*` (da caricare nelle knowledge base Foundry IQ), `dati` (file Excel da importare in Dataverse), `fatture` (PDF di esempio) e `test` (casi e risultati attesi).
+	I documenti e i dati usati nella guida sono nel kit [Kit Zava (ZIP)](../../../downloads/harness/zava/Kit-demo-Zava.zip): cartelle `kb-*` (da caricare nelle knowledge base Foundry IQ), `dati` (file Excel da importare in Dataverse), `fatture` (PDF delle fatture) e `test` (casi e risultati attesi).
 
 ## Prerequisiti
 
@@ -128,7 +128,7 @@ Servono:
 - la tabella Dataverse `Fornitore` (nome visualizzato *Fornitori*) con le colonne `NomeFornitore`, `PartitaIVA`, `IBAN`, `Indirizzo`, `Pagamento` e `Stato`, popolata con `dati/anagrafica-fornitori.xlsx` del kit (nell'import la colonna `Fornitore` del file va abbinata a `NomeFornitore`);
 - la tabella Dataverse `Documento` (nome visualizzato *Documenti*) con le colonne `File`, `Tipo`, `JsonEstratto`, `Esito`, `Motivo` e `Revisore`. Parte vuota: la riempie il workflow.
 
-Le fatture di prova sono nella cartella `fatture` del kit.
+Le fatture da validare sono nella cartella `fatture` del kit.
 
 ## Creazione Agente da Copilot Studio
 
@@ -397,7 +397,7 @@ Il ramo **Else** resta vuoto. Premere **Save** e **Publish**.
 
 Si invia alla casella di test un'email con oggetto `Fattura 2026/103` e in allegato `03-iban-diverso.pdf`, una fattura con un IBAN diverso da quello in anagrafica.
 
-![Email di prova](assets/Documenti-Email.png)
+![Email con la fattura in allegato](assets/Documenti-Email.png)
 
 Il workflow estrae i dati, l'agente li valida con lo script e restituisce esito **REVISIONE**: la riga viene salvata nella tabella `Documenti` e il ramo **If** pubblica la card.
 
