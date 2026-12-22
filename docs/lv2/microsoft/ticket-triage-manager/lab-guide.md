@@ -7,7 +7,7 @@
 	Alcune funzioni usate (workflow, Agent node, Foundry IQ) sono in preview: menu e nomi possono cambiare.
 
 !!! note "Kit Zava"
-	I documenti e i dati usati nella guida sono nel kit [Kit-demo-Zava.zip](../../../downloads/harness/zava/Kit-demo-Zava.zip): cartelle `kb-*` (da caricare nelle knowledge base Foundry IQ), `dati` (file Excel da importare in Dataverse), `fatture` (PDF di esempio) e `test` (casi e risultati attesi).
+	I documenti e i dati usati nella guida sono nel kit [Kit Zava (ZIP)](../../../downloads/harness/zava/Kit-demo-Zava.zip): cartelle `kb-*` (da caricare nelle knowledge base Foundry IQ), `dati` (file Excel da importare in Dataverse), `fatture` (PDF delle fatture) e `test` (casi e risultati attesi).
 
 ## Prerequisiti
 
